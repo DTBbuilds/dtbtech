@@ -16,6 +16,9 @@ function init(){
  const started=Date.now();
  let token='',widgetId=null,enabled=false,pending=false,done=false,key=null;
  const setStatus=(message)=>{status.textContent=message};
+ // Event names only: never send field values, reference IDs, or customer data.
+ const track=(event)=>{if(kind==='contact'){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event});}};
+ const showFallback=()=>{const fallback=byId('dtb-contact-fallback');if(kind==='contact'&&fallback)fallback.open=true;};
  const resetChallenge=()=>{
    token='';
    if(widgetId!==null && window.turnstile?.reset)window.turnstile.reset(widgetId);
@@ -37,7 +40,7 @@ function init(){
        email,phone,service:value('project-service'),region:value('project-region'),
        description:value('project-goal'),budget:value('project-budget'),
        timeframe:value('project-timeline'),sourcePage:'contact',
-       preferredContact:email?'email':'whatsapp',
+       preferredContact:email?'email':'phone',
        consentGiven:byId('dtb-contact-consent').checked,
        website:value('dtb-contact-hp')
      };
@@ -78,7 +81,7 @@ function init(){
    if(!token){setStatus('Please complete the verification box, then submit again.');return;}
    let idempotency;
    try{idempotency=getKey()}catch{setStatus('Secure request ID unavailable. Please use WhatsApp or email.');return;}
-   pending=true;button.disabled=true;setStatus('Submitting securely to DTB…');
+   pending=true;button.disabled=true;track('dtb_contact_submit_attempt');setStatus('Submitting securely to DTB…');
    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
    try{
      const r=await fetch('/api/enquiry',{
@@ -89,11 +92,12 @@ function init(){
      });
      const result=await r.json();
      if(r.ok && result.ok===true && /^DTB-[0-9]{8}-[0-9]{4,}$/.test(result.reference||'')){
-       done=true;
+       done=true;track('dtb_contact_submit_success');
        setStatus('Enquiry received by DTB. Your reference is '+result.reference+'. Please keep it for follow-up.');
        button.textContent='Enquiry Submitted';
        return;
      }
+     track('dtb_contact_submit_error');
      if(r.status===403 && result.error==='verification_failed'){
        setStatus('Verification expired or failed. Please complete the new challenge and try again.');
      }else if(r.status===429){
@@ -104,6 +108,7 @@ function init(){
        setStatus('We could not confirm delivery to DTB. Nothing is marked received. Try again or use WhatsApp/email.');
      }
    }catch{
+     track('dtb_contact_submit_error');
      setStatus('We could not confirm the enquiry was saved. Your details remain on this page; retry or use WhatsApp/email.');
    }finally{
      clearTimeout(timer);pending=false;
@@ -119,7 +124,7 @@ function init(){
            sitekey:siteKey,action:'dtb_enquiry',theme:'dark',
            callback:(t)=>{token=t},
            'expired-callback':()=>{token='';setStatus('Verification expired. Please complete it again.');},
-           'error-callback':()=>{token='';setStatus('Verification unavailable. Use WhatsApp or email.');}
+           'error-callback':()=>{token='';showFallback();setStatus('Verification unavailable. Use WhatsApp or email.');}
          });
          resolve();
        }catch(e){reject(e)}
@@ -141,15 +146,16 @@ function init(){
      if(!response.ok)throw Error('config_failed');
      const cfg=await response.json();
      if(cfg.enabled!==true||typeof cfg.siteKey!=='string'){
+       showFallback();track('dtb_contact_online_unavailable');
        setStatus('Online submission is not active yet. Use WhatsApp or email below to reach DTB directly.');
        return;
      }
      section.hidden=false;section.disabled=false;
      await loadTurnstile(cfg.siteKey);
-     enabled=true;button.disabled=false;
+     enabled=true;button.disabled=false;track('dtb_contact_online_ready');
      setStatus('Online submission is available. Complete your contact details and verification to send your enquiry.');
    }catch{
-     section.hidden=true;section.disabled=true;
+     section.hidden=true;section.disabled=true;showFallback();track('dtb_contact_online_unavailable');
      setStatus('Online submission is currently unavailable. Use WhatsApp or email below—those options still work.');
    }
  }
