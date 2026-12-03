@@ -70,3 +70,28 @@ test('public pages declare consistent canonical host and do not leak apex SEO me
     assert.match(text,/<link rel="canonical" href="https:\/\/www\.dtbtech\.org\//,rel+' missing www canonical');
   }
 });
+
+test('every sitemap URL is reachable from homepage via static HTML links',()=>{
+  const origin='https://www.dtbtech.org';
+  const xml=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
+  const routes=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+  const visited=new Set(['/']);
+  const queue=['/'];
+  const depth=new Map([['/',0]]);
+  while(queue.length){
+    const route=queue.shift();
+    const file=route==='/'?'index.html':route.slice(1)+'.html';
+    const html=fs.readFileSync(path.join(site,file),'utf8');
+    const body=html.slice(html.indexOf('<body'));
+    for(const m of body.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)){
+      let u;try{u=new URL(m[1],origin+route)}catch{continue}
+      if(u.origin!==origin)continue;
+      const target=u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+      if(!routes.has(target)||visited.has(target))continue;
+      visited.add(target);queue.push(target);depth.set(target,depth.get(route)+1);
+    }
+  }
+  const missing=[...routes].filter(route=>!visited.has(route));
+  assert.deepEqual(missing,[],'Sitemap pages lacking a static crawl path');
+  for(const route of routes)assert.ok(depth.get(route)<=3,route+' exceeds 3 static clicks');
+});
