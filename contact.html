@@ -72,7 +72,7 @@
             "contactPoint": [
                 {
                     "@type": "ContactPoint",
-                    "telephone": "+61-450-275-013",
+                    "telephone": "+61-421-532-027",
                     "contactType": "customer service",
                     "areaServed": "AU",
                     "availableLanguage": "English",
@@ -108,11 +108,10 @@
     <script src="./components/site-footer.js" defer></script>
     <script src="./js/project-brief.js" defer></script>
     <script src="./js/enquiry-submit.js" defer></script>
+    <script src="./js/contact-conversion.js" defer></script>
 
     <style>
         .form-input:focus { box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
-        .contact-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .contact-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
     </style>
 </head>
 <body class="bg-slate-900">
@@ -121,249 +120,120 @@
 
     <!-- Main Content -->
     <main id="main-content" tabindex="-1" class="pt-16">
-        <!-- Compact Hero -->
-        <section class="relative py-12 sm:py-16 bg-slate-950 overflow-hidden">
-            <div class="absolute inset-0 bg-blue-600/[0.03] pointer-events-none"></div>
-            <div class="container mx-auto px-5 sm:px-6 relative z-10">
-                <div class="max-w-2xl mx-auto text-center">
-                    <div class="inline-flex items-center py-1.5 px-3 mb-4 rounded-full bg-blue-600/10 border border-blue-500/20">
-                        <i class="fas fa-globe text-blue-400 text-xs mr-2"></i>
-                        <span class="text-blue-300 text-xs font-medium">Founder-led studio · Australia &amp; Kenya</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-                        Let's Plan Your <span class="text-blue-400">Next Project</span>
-                    </h1>
-                    <p class="text-base sm:text-lg text-slate-400 max-w-lg mx-auto">
-                        Need a website, web or mobile app, e-commerce store, POS or IT support? Share your requirements and we'll help you scope the next steps.
-                    </p>
-                    <a href="#project-brief" class="inline-flex items-center justify-center mt-6 px-6 py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Describe Your Project <i class="fas fa-arrow-down ml-2 text-xs" aria-hidden="true"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Channels Section -->
-        <section class="py-12 sm:py-16 bg-slate-900">
+        <!-- Consultation-first contact journey -->
+        <section class="py-10 sm:py-14 bg-slate-950">
             <div class="container mx-auto px-5 sm:px-6 lg:px-8">
                 <div class="max-w-6xl mx-auto">
-
-                    <!-- Section intro -->
-                    <div class="text-center mb-10 max-w-2xl mx-auto">
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Choose How to Reach Us</h2>
-                        <p class="text-slate-400 text-sm sm:text-base">
-                            Reach us directly on WhatsApp, email or phone, or use the quick project brief below to prepare a message. Pick whichever option suits you best.
-                        </p>
-                    </div>
-
-                    <!-- 3 Hero Communication Channel Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-
-                        <!-- WhatsApp Card (Australia) -->
-                        <a href="https://wa.me/61450275013?text=Hi%20DTB%20Technologies%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="contact-card group relative bg-gradient-to-br from-green-500/15 to-green-600/5 rounded-2xl border border-green-500/30 p-6 sm:p-7 hover:border-green-400/50 hover:from-green-500/20 transition-all duration-300 flex flex-col">
-                            <div class="absolute top-4 right-4 px-2.5 py-1 bg-green-500/20 border border-green-500/30 rounded-full">
-                                <span class="text-green-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> Direct chat
-                                </span>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-12">
+                        <div class="pt-2">
+                            <p class="text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">Australia &amp; Kenya · Software &amp; websites</p>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">Let's build something that <span class="text-blue-400">works for your business.</span></h1>
+                            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">Need a new website, better software or help fixing an existing system? Tell us what you need and we'll help you scope the right solution.</p>
+                            <a href="#project-brief" class="lg:hidden inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-xl bg-blue-600 text-white font-semibold mb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">Start your enquiry <i class="fas fa-arrow-down ml-2" aria-hidden="true"></i></a>
+                            <div class="hidden lg:block rounded-2xl border border-slate-800 p-5 mb-6">
+                                <h2 class="text-white font-semibold mb-4">What happens next?</h2>
+                                <ol class="space-y-3 text-sm text-slate-300">
+                                    <li><span class="text-blue-300 font-semibold mr-2">01</span> We review your requirements.</li>
+                                    <li><span class="text-blue-300 font-semibold mr-2">02</span> We discuss the right approach.</li>
+                                    <li><span class="text-blue-300 font-semibold mr-2">03</span> We agree scope and pricing before work starts.</li>
+                                </ol>
                             </div>
-                            <div class="w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-5">
-                                <i class="fab fa-whatsapp text-3xl text-green-400"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2">WhatsApp Chat</h3>
-                            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-                                Quick questions, project chats, file sharing. We reply during business hours.
-                            </p>
-                            <div class="space-y-2 mb-5 flex-1">
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-flag w-4 text-green-400/70 mr-2"></i>
-                                    <span>AU: <span class="text-white font-medium">+61 450 275 013</span></span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-flag w-4 text-green-400/70 mr-2"></i>
-                                    <span>KE: <span class="text-white font-medium">+254 727 068 107</span></span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-bolt w-4 text-green-400/70 mr-2"></i>
-                                    <span>WhatsApp: <span class="text-green-300 font-medium">Send us a message</span></span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-4 border-t border-green-500/15">
-                                <span class="text-green-300 font-semibold text-sm">Start chat</span>
-                                <i class="fas fa-arrow-right text-green-400 group-hover:translate-x-1 transition-transform"></i>
-                            </div>
-                        </a>
-
-                        <!-- Email Card -->
-                        <a href="mailto:dtbbuildsoffice@gmail.com?subject=Project%20Enquiry%20from%20DTB%20Technologies%20Website" class="contact-card group relative bg-gradient-to-br from-blue-500/15 to-blue-600/5 rounded-2xl border border-blue-500/30 p-6 sm:p-7 hover:border-blue-400/50 hover:from-blue-500/20 transition-all duration-300 flex flex-col">
-                            <div class="absolute top-4 right-4 px-2.5 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full">
-                                <span class="text-blue-300 text-[10px] font-bold uppercase tracking-wider">Detailed</span>
-                            </div>
-                            <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-5">
-                                <i class="fas fa-envelope-open-text text-2xl text-blue-400"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Email Us</h3>
-                            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-                                For detailed project briefs, quotes and attachments. Opens your email application.
-                            </p>
-                            <div class="space-y-2 mb-5 flex-1">
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-at w-4 text-blue-400/70 mr-2"></i>
-                                    <span class="text-white font-medium truncate">dtbbuildsoffice@gmail.com</span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-envelope w-4 text-blue-400/70 mr-2"></i>
-                                    <span>Email: <span class="text-blue-300 font-medium">Send your project brief</span></span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-paperclip w-4 text-blue-400/70 mr-2"></i>
-                                    <span>Attach files, briefs, references</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-4 border-t border-blue-500/15">
-                                <span class="text-blue-300 font-semibold text-sm">Write an email</span>
-                                <i class="fas fa-arrow-right text-blue-400 group-hover:translate-x-1 transition-transform"></i>
-                            </div>
-                        </a>
-
-                        <!-- Phone Card -->
-                        <a href="tel:+61450275013" class="contact-card group relative bg-gradient-to-br from-slate-700/40 to-slate-800/40 rounded-2xl border border-slate-600/40 p-6 sm:p-7 hover:border-slate-500/60 hover:from-slate-700/60 transition-all duration-300 flex flex-col">
-                            <div class="absolute top-4 right-4 px-2.5 py-1 bg-slate-600/30 border border-slate-500/30 rounded-full">
-                                <span class="text-slate-300 text-[10px] font-bold uppercase tracking-wider">Direct</span>
-                            </div>
-                            <div class="w-14 h-14 bg-slate-600/30 rounded-2xl flex items-center justify-center mb-5">
-                                <i class="fas fa-phone-volume text-2xl text-slate-200"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Call Us</h3>
-                            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-                                Prefer a voice conversation? Call us directly during business hours and speak to a real person.
-                            </p>
-                            <div class="space-y-2 mb-5 flex-1">
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-flag w-4 text-slate-400 mr-2"></i>
-                                    <span>AU: <span class="text-white font-medium">+61 450 275 013</span></span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-flag w-4 text-slate-400 mr-2"></i>
-                                    <span>KE: <span class="text-white font-medium">+254 727 068 107</span></span>
-                                </div>
-                                <div class="flex items-center text-slate-400 text-xs">
-                                    <i class="fas fa-phone-volume w-4 text-slate-400 mr-2"></i>
-                                    <span>We answer during business hours</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-4 border-t border-slate-600/30">
-                                <span class="text-white font-semibold text-sm">Call now</span>
-                                <i class="fas fa-arrow-right text-slate-300 group-hover:translate-x-1 transition-transform"></i>
-                            </div>
-                        </a>
-
-                    </div>
-
-
-                    <div class="mb-10 rounded-2xl border border-green-500/20 bg-slate-950/60 p-4 sm:p-5" aria-label="Kenya contact options">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                            <div>
-                                <h3 class="text-white text-base font-semibold">Contacting us in Kenya?</h3>
-                                <p class="text-slate-400 text-sm mt-1">Use our Kenya number directly, or select Kenya in the project brief below.</p>
-                            </div>
-                            <div class="flex flex-col sm:flex-row gap-3">
-                                <a href="https://wa.me/254727068107?text=Hello%20DTB%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-green-600 px-4 py-2.5 text-white font-semibold text-sm hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"><i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>WhatsApp Kenya</a>
-                                <a href="tel:+254727068107" class="inline-flex items-center justify-center min-h-[44px] rounded-xl border border-slate-600 px-4 py-2.5 text-white font-semibold text-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"><i class="fas fa-phone mr-2" aria-hidden="true"></i>Call +254 727 068 107</a>
+                            <div class="hidden lg:block text-sm">
+                                <h2 class="text-white font-semibold mb-2">See what we've built</h2>
+                                <p class="text-slate-400 mb-3">Explore our published project examples.</p>
+                                <a href="./projects/keus-logistics" class="text-blue-300 underline underline-offset-4 mr-4">KEUS Logistics</a>
+                                <a href="./projects/jack-of-all-trades" class="text-blue-300 underline underline-offset-4">Jack of All Trades</a>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Guided brief: provides a ready-to-send message; no backend or silent submission -->
-                    <section id="project-brief" aria-labelledby="project-brief-heading" class="mb-10 scroll-mt-24 rounded-2xl border border-blue-500/25 bg-slate-950/70 p-5 sm:p-8">
-                        <div class="flex flex-wrap items-center gap-2 mb-3">
-                            <span class="inline-flex items-center rounded-full bg-blue-500/10 border border-blue-500/25 px-3 py-1 text-xs font-semibold text-blue-300">Start here</span>
-                            <span class="text-xs text-slate-400">No obligation · Australia, Kenya &amp; remote projects</span>
-                        </div>
-                        <h2 id="project-brief-heading" class="text-2xl sm:text-3xl font-bold text-white mb-3">Tell Us About Your Project</h2>
-                        <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed mb-5">Tell us what you want to build or improve. You can request a direct submission when available, or prepare a WhatsApp/email message to send yourself. No account needed.</p>
-                        <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7" aria-label="How your project brief works">
-                            <li class="rounded-xl border border-slate-700 bg-slate-800/60 p-3 text-sm text-slate-200"><span class="font-bold text-blue-300">1. Describe</span> your project</li>
-                            <li class="rounded-xl border border-slate-700 bg-slate-800/60 p-3 text-sm text-slate-200"><span class="font-bold text-blue-300">2. Choose</span> online submission or WhatsApp/email</li>
-                            <li class="rounded-xl border border-slate-700 bg-slate-800/60 p-3 text-sm text-slate-200"><span class="font-bold text-blue-300">3. Review and send</span> with the method you choose</li>
-                        </ol>
+                    <section id="project-brief" aria-labelledby="project-brief-heading" class="scroll-mt-24 rounded-2xl border border-blue-500/25 bg-slate-950/70 p-5 sm:p-8">
+                        <h2 id="project-brief-heading" class="text-2xl sm:text-3xl font-bold text-white mb-2">Request a project consultation</h2>
+                        <p class="text-slate-400 text-sm mb-6">No obligation. No account needed. A few details are enough to get started.</p>
                         <form id="dtb-project-brief-form" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="project-service" class="block text-sm font-medium text-slate-200 mb-2">What do you need? <span class="text-blue-300" aria-hidden="true">*</span></label>
-                                    <select id="project-service" name="service" required class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                                        <option value="">Select a service</option>
-                                        <option value="Business website">Business website</option>
-                                        <option value="Website redesign or repair">Website redesign or repair</option>
-                                        <option value="Online store or booking website">Online store or booking website</option>
-                                        <option value="Custom web or mobile application">Custom web or mobile application</option>
-                                        <option value="POS or business software">POS or business software</option>
-                                        <option value="Hosting, maintenance or IT support">Hosting, maintenance or IT support</option>
-                                        <option value="Other / not sure">Other / not sure</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="project-region" class="block text-sm font-medium text-slate-200 mb-2">Where is your business based?</label>
-                                    <select id="project-region" name="region" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                                        <option value="Australia">Australia</option>
-                                        <option value="Kenya">Kenya</option>
-                                        <option value="Other / remote">Other / remote</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="project-business" class="block text-sm font-medium text-slate-200 mb-2">Business or organisation <span class="text-slate-500 font-normal">(optional)</span></label>
-                                    <input type="text" id="project-business" name="business" maxlength="80" autocomplete="organization" placeholder="Your business name" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                                </div>
-                                <div>
-                                    <label for="project-timeline" class="block text-sm font-medium text-slate-200 mb-2">When would you like to begin?</label>
-                                    <select id="project-timeline" name="timeline" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                                        <option value="Flexible / not sure">Flexible / not sure</option>
-                                        <option value="As soon as practical">As soon as practical</option>
-                                        <option value="Within 1–2 months">Within 1–2 months</option>
-                                        <option value="Planning for later">Planning for later</option>
-                                    </select>
-                                </div>
-                            </div>
                             <div>
-                                <label for="project-contact-name" class="block text-sm font-medium text-slate-200 mb-2">Your name <span class="text-slate-500 font-normal">(optional)</span></label>
-                                <input type="text" id="project-contact-name" name="contactName" maxlength="80" autocomplete="name" placeholder="How should we address you?" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                            </div>
+    <label for="project-contact-name" class="block text-sm font-medium text-slate-200 mb-2">Your name <span class="text-blue-300" aria-hidden="true">*</span></label>
+    <input type="text" id="project-contact-name" name="contactName" required maxlength="80" autocomplete="name" placeholder="Your full name" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+</div>
                             <div>
-                                <label for="project-goal" class="block text-sm font-medium text-slate-200 mb-2">Briefly describe your project <span class="text-blue-300" aria-hidden="true">*</span></label>
-                                <textarea id="project-goal" name="goal" rows="4" required minlength="15" maxlength="800" placeholder="What does your business do, and what would you like the website or system to help you achieve?" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 focus:outline-none focus:border-blue-400"></textarea>
-                                <p class="text-xs text-slate-500 mt-1.5">A couple of sentences is enough. Please don't include passwords or sensitive customer data.</p>
-                            </div>
+        <label for="project-service" class="block text-sm font-medium text-slate-200 mb-2">What do you need? <span class="text-blue-300" aria-hidden="true">*</span></label>
+        <select id="project-service" name="service" required class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+            <option value="">Select a service</option>
+            <option value="Business website">Business website</option>
+            <option value="Website redesign or repair">Website redesign or repair</option>
+            <option value="Online store or booking website">Online store or booking website</option>
+            <option value="Custom web or mobile application">Custom web or mobile application</option>
+            <option value="POS or business software">POS or business software</option>
+            <option value="Hosting, maintenance or IT support">Hosting, maintenance or IT support</option>
+            <option value="Other / not sure">Other / not sure</option>
+        </select>
+    </div>
                             <div>
-                                <label for="project-budget" class="block text-sm font-medium text-slate-200 mb-2">Approximate budget <span class="text-slate-500 font-normal">(optional)</span></label>
-                                <input type="text" id="project-budget" name="budget" maxlength="60" placeholder="e.g. AUD 2,000, KES 150,000, or not sure" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
-                            </div>
-                            <fieldset id="dtb-contact-online-fields" hidden disabled class="rounded-xl border border-blue-500/30 bg-blue-600/5 p-4 sm:p-5">
-                                <legend class="px-2 text-sm font-bold text-blue-200">Contact details for direct submission</legend>
+    <label for="project-goal" class="block text-sm font-medium text-slate-200 mb-2">Briefly describe your project <span class="text-blue-300" aria-hidden="true">*</span></label>
+    <textarea id="project-goal" name="goal" rows="3" required minlength="15" maxlength="800" placeholder="What would you like to build or improve?" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 focus:outline-none focus:border-blue-400"></textarea>
+    <p class="text-xs text-slate-500 mt-1.5">A couple of sentences is enough. Please don't include passwords or sensitive customer data.</p>
+</div>
+                            <fieldset id="dtb-contact-online-fields" hidden disabled class="space-y-4">
+                                <legend class="text-sm font-medium text-slate-200">How can we reach you? <span class="text-blue-300">(email or phone required)</span></legend>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                                     <div>
-                                        <label for="dtb-contact-email" class="block text-sm font-medium text-slate-200 mb-2">Email address (email or phone required)</label>
+                                        <label for="dtb-contact-email" class="block text-sm font-medium text-slate-200 mb-2">Email address</label>
                                         <input id="dtb-contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
                                     </div>
                                     <div>
-                                        <label for="dtb-contact-phone" class="block text-sm font-medium text-slate-200 mb-2">Phone / WhatsApp</label>
-                                        <input id="dtb-contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+61..." class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+                                        <label for="dtb-contact-phone" class="block text-sm font-medium text-slate-200 mb-2">Phone number</label>
+                                        <input id="dtb-contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your phone number" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
                                     </div>
                                 </div>
+
                                 <label for="dtb-contact-consent" class="flex gap-3 mt-5 text-sm text-slate-200 cursor-pointer">
                                     <input id="dtb-contact-consent" type="checkbox" class="w-5 h-5 mt-0.5 rounded border-slate-500 text-blue-600 flex-shrink-0">
-                                    <span>I agree that DTB Technologies may store this enquiry and contact me about the project. This is not consent to marketing.</span>
+                                    <span>I agree that DTB Technologies may store this enquiry and contact me about my project. This is not consent to marketing.</span>
                                 </label>
                                 <div class="sr-only" aria-hidden="true"><label for="dtb-contact-hp">Leave empty</label><input id="dtb-contact-hp" name="website" tabindex="-1" autocomplete="off"></div>
                             </fieldset>
+                            <details class="rounded-xl border border-slate-700 p-4">
+                                <summary class="cursor-pointer text-sm font-medium text-slate-300">Add optional project details</summary>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+<div>
+        <label for="project-region" class="block text-sm font-medium text-slate-200 mb-2">Where is your business based?</label>
+        <select id="project-region" name="region" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+            <option value="Australia">Australia</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Other / remote">Other / remote</option>
+        </select>
+    </div>
+<div>
+        <label for="project-business" class="block text-sm font-medium text-slate-200 mb-2">Business or organisation <span class="text-slate-500 font-normal">(optional)</span></label>
+        <input type="text" id="project-business" name="business" maxlength="80" autocomplete="organization" placeholder="Your business name" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+    </div>
+<div>
+        <label for="project-timeline" class="block text-sm font-medium text-slate-200 mb-2">When would you like to begin?</label>
+        <select id="project-timeline" name="timeline" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+            <option value="Flexible / not sure">Flexible / not sure</option>
+            <option value="As soon as practical">As soon as practical</option>
+            <option value="Within 1–2 months">Within 1–2 months</option>
+            <option value="Planning for later">Planning for later</option>
+        </select>
+    </div>
+<div>
+    <label for="project-budget" class="block text-sm font-medium text-slate-200 mb-2">Approximate budget <span class="text-slate-500 font-normal">(optional)</span></label>
+    <input type="text" id="project-budget" name="budget" maxlength="60" placeholder="e.g. AUD 2,000, KES 150,000, or not sure" class="form-input w-full rounded-xl border border-slate-600 bg-slate-800 text-white placeholder-slate-500 px-4 py-3 min-h-[48px] focus:outline-none focus:border-blue-400">
+</div>
+                                </div>
+                            </details>
                             <div id="dtb-contact-turnstile" class="min-h-[1px]" aria-label="Anti-spam verification"></div>
                             <button type="submit" id="dtb-contact-submit" disabled class="w-full inline-flex items-center justify-center min-h-[52px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
-                                <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i> Submit Enquiry to DTB
+                                <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i> Request My Consultation
                             </button>
-                            <p id="dtb-contact-online-status" role="status" aria-live="polite" class="text-sm text-blue-300">Checking secure submission availability… WhatsApp and email remain available.</p>
-                            <p class="text-xs text-slate-400 leading-relaxed">Direct submission saves your enquiry securely only after you choose Submit and agree to the collection notice. A confirmation reference appears after successful storage.</p>
-                            <p class="text-sm text-slate-300">Alternatively, send the same brief yourself:</p>
+                            <p id="dtb-contact-online-status" role="status" aria-live="polite" class="text-sm text-blue-300">Checking secure submission availability…</p>
+                            <p class="text-xs text-slate-400 leading-relaxed">Your enquiry is stored only when you submit with consent. You will receive a reference after successful storage.</p>
+                            <details class="rounded-xl border border-slate-700 p-4">
+                                <summary class="cursor-pointer text-sm font-medium text-slate-300">Other ways to send this brief</summary>
+                                <p class="text-sm text-slate-400 mt-3 mb-3">Prepare a message and send it yourself if you prefer.</p>
                             <div class="flex flex-col sm:flex-row gap-3">
                                 <button type="button" id="dtb-brief-whatsapp" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">
                                     <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i> Review on WhatsApp
                                 </button>
-                                <button type="button" id="dtb-brief-email" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+                                <button type="button" id="dtb-brief-email" class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border border-slate-600 hover:bg-slate-800 text-slate-200 font-semibold text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
                                     <i class="fas fa-envelope mr-2" aria-hidden="true"></i> Review in Email
                                 </button>
                                 <button type="button" id="dtb-brief-copy" class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl border border-slate-600 text-slate-200 hover:bg-slate-800 font-semibold text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
@@ -371,10 +241,33 @@
                                 </button>
                             </div>
                             <p class="text-xs text-slate-400 leading-relaxed">WhatsApp, Email and Copy Brief only prepare a message. Those choices do not store anything on DTB's site; you must press Send in the chosen app. Direct submission (when enabled) requires your explicit consent and returns a confirmation reference.</p>
+                            </details>
                             <p id="dtb-brief-status" role="status" aria-live="polite" class="text-sm text-blue-300"></p>
                         </form>
                     </section>
 
+
+                    </div>
+                    <section aria-labelledby="direct-contact-heading" class="mb-10 rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
+                        <h2 id="direct-contact-heading" class="text-xl font-bold text-white mb-2">Prefer to contact us directly?</h2>
+                        <p class="text-sm text-slate-400 mb-5">Choose a direct contact method for questions or attachments.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                            <div class="rounded-xl border border-slate-700 p-4 space-y-2">
+                                <h3 class="text-white font-semibold"><i class="fab fa-whatsapp text-green-400 mr-2" aria-hidden="true"></i>WhatsApp</h3>
+                                <a data-contact-channel="whatsapp_au" href="https://wa.me/61450275013" target="_blank" rel="noopener noreferrer" class="block text-green-300 underline">Chat — Australia</a>
+                                <a data-contact-channel="whatsapp_ke" href="https://wa.me/254727068107" target="_blank" rel="noopener noreferrer" class="block text-green-300 underline">Chat — Kenya</a>
+                            </div>
+                            <div class="rounded-xl border border-slate-700 p-4 space-y-2 min-w-0">
+                                <h3 class="text-white font-semibold"><i class="fas fa-phone text-blue-400 mr-2" aria-hidden="true"></i>Call us</h3>
+                                <a data-contact-channel="phone_au" href="tel:+61421532027" class="block text-blue-300 underline">AU: +61 421 532 027</a>
+                                <a data-contact-channel="phone_ke" href="tel:+254727068107" class="block text-blue-300 underline">KE: +254 727 068 107</a>
+                            </div>
+                            <div class="rounded-xl border border-slate-700 p-4 space-y-2 min-w-0">
+                                <h3 class="text-white font-semibold"><i class="fas fa-envelope text-blue-400 mr-2" aria-hidden="true"></i>Email</h3>
+                                <a data-contact-channel="email" href="mailto:dtbbuildsoffice@gmail.com" class="block break-all text-blue-300 underline">dtbbuildsoffice@gmail.com</a>
+                            </div>
+                        </div>
+                    </section>
                     <!-- Quick info row: Hours + Locations -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
