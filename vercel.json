@@ -194,5 +194,11 @@
       "source": "/home",
       "destination": "/"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/enquiry-notifications",
+      "schedule": "* * * * *"
+    }
   ]
 }
