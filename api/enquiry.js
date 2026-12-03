@@ -9,7 +9,7 @@ const SERVICES = new Set([
   'Hosting, maintenance or IT support','Tradie website and quote flow',
   'Other / not sure'
 ]);
-const REGIONS = new Set(['Australia','Kenya','Other / remote']);
+const REGIONS = new Set(['Australia']);
 const CONTACTS = new Set(['email','whatsapp','phone']);
 const KEY_RE = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const ipBuckets = new Map();
