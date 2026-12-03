@@ -1,0 +1,74 @@
+name: Notification queue PostgreSQL integration
+on:
+  push:
+    branches: [feat/dtb-revenue-001-notifications]
+  pull_request:
+    paths:
+      - 'tests/notification-queue.integration.sql'
+      - 'docs/09-audits/DTB-REVENUE-001-proposed-migration.sql'
+      - '.github/workflows/notification-queue-integration.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: dtb_test_only
+          POSTGRES_DB: dtb_queue_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d dtb_queue_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: dtb_queue_test
+      PGUSER: postgres
+      PGPASSWORD: dtb_test_only
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check local synthetic database
+        run: |
+          command -v psql
+          psql -X -v ON_ERROR_STOP=1 -c 'select version()'
+      - name: Apply exact proposed migration and exercise queue
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/notification-queue.integration.sql
+      - name: Concurrent workers claim distinct jobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          first=$(mktemp)
+          second=$(mktemp)
+          trap 'rm -f "$first" "$second"' EXIT
+          stdbuf -oL psql -X -qAt -v ON_ERROR_STOP=1 >"$first" <<'SQL' &
+          begin;
+          set role service_role;
+          select job_id from public.dtb_claim_notifications('DTB-20261203-0003',1);
+          \echo FIRST_CLAIMED
+          select pg_sleep(10);
+          commit;
+          SQL
+          pid=$!
+          for i in {1..50}; do
+            if grep -q FIRST_CLAIMED "$first"; then break; fi
+            sleep 0.1
+          done
+          grep -q FIRST_CLAIMED "$first"
+          timeout 5s psql -X -qAt -v ON_ERROR_STOP=1 >"$second" <<'SQL'
+          set role service_role;
+          select job_id from public.dtb_claim_notifications('DTB-20261203-0003',1);
+          SQL
+          wait "$pid"
+          a=$(grep -E '^[0-9a-f-]{36}$' "$first")
+          b=$(grep -E '^[0-9a-f-]{36}$' "$second")
+          test -n "$a" && test -n "$b" && test "$a" != "$b"
+          echo 'PASS: concurrent workers claimed distinct jobs without blocking'

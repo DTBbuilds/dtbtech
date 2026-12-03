@@ -116,6 +116,26 @@ function searchTerm(){
   // A constrained literal subset prevents PostgREST filter grammar injection.
   return byId('inbox-search').value.replace(/[^a-zA-Z0-9 \-]/g,'').trim().slice(0,60);
 }
+async function loadNotificationHealth(){
+  const el=byId('inbox-notification-health');
+  if(!el||!state.profile)return;
+  el.textContent='Checking notification status…';
+  try{
+    const c=state.client;
+    const results=await Promise.all(['queued','leased','accepted','failed'].map(status=>
+      c.from('dtb_notification_outbox').select('status',{head:true,count:'exact'}).eq('status',status)));
+    if(results.some(r=>r.error||!Number.isSafeInteger(r.count)))throw Error('health');
+    if(!state.profile)return;
+    const [queued,leased,accepted,failed]=results.map(r=>r.count);
+    el.textContent='Pending: '+(queued+leased)+' · Provider accepted: '+accepted+' · Failed: '+failed+
+      '. Acceptance is not confirmed inbox delivery. Check enquiries manually.';
+    el.className='text-sm mt-2 '+(failed?'text-red-300':'text-slate-300');
+  }catch{
+    if(!state.profile)return;
+    el.textContent='Notification status unavailable. Check enquiries manually.';
+    el.className='text-sm mt-2 text-amber-300';
+  }
+}
 async function loadRows(){
   if(state.loading||!state.profile)return;
   state.loading=true;notify('Loading private enquiries…');
@@ -133,6 +153,7 @@ async function loadRows(){
     if(error)throw error;
     state.rows=data||[];state.total=count||0;
     renderList();notify('Enquiries loaded. Access is restricted to active DTB staff.');
+    await loadNotificationHealth();
   }catch{
     state.rows=[];state.total=0;renderList();
     notify('Unable to load enquiries. Check your connection and staff access, then try Refresh.',true);
