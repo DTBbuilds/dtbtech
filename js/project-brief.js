@@ -70,7 +70,7 @@
         }
 
         function whatsappUrl() {
-            const number = read('project-region') === 'Kenya' ? '254727068107' : '61450275013';
+            const number = '61450275013';
             return 'https://wa.me/' + number + '?text=' + encodeURIComponent(buildBrief());
         }
 
