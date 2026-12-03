@@ -193,6 +193,16 @@
     {
       "source": "/home",
       "destination": "/"
+    },
+    {
+      "source": "/locations/software-development-nairobi",
+      "destination": "/locations/software-development-sydney",
+      "permanent": true
+    },
+    {
+      "source": "/locations/software-development-nairobi.html",
+      "destination": "/locations/software-development-sydney",
+      "permanent": true
     }
   ],
   "crons": [
