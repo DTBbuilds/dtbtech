@@ -11,7 +11,7 @@ function init(){
    if(started||e.target.id==='dtb-contact-hp')return;
    started=true;track('dtb_contact_form_start');
  });
- const channels=new Set(['whatsapp_au','whatsapp_ke','phone_au','phone_ke','email']);
+ const channels=new Set(['whatsapp_au','phone_au','email']);
  document.querySelectorAll('[data-contact-channel]').forEach(el=>{
    const channel=el.getAttribute('data-contact-channel');
    if(channels.has(channel))el.addEventListener('click',()=>track('dtb_contact_click_'+channel));
