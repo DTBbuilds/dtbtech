@@ -64,3 +64,16 @@ test('conversion click and form-start events are local, allowlisted and payload-
  assert.deepEqual(Array.from(window.dataLayer,e=>e.event),['dtb_contact_page_view','dtb_contact_form_start','dtb_contact_click_phone_au','dtb_contact_click_email','dtb_contact_exit_before_attempt']);
  assert.ok(window.dataLayer.every(e=>Object.keys(e).join()==='event'));
 });
+
+test('public contact UI uses Australian contact and retains international projects',()=>{
+ const body=html.slice(html.indexOf('<body'));
+ assert.match(body,/Sydney, Australia · Available worldwide/);
+ assert.match(body,/<option value="Other \/ remote">International \/ remote<\/option>/);
+ assert.doesNotMatch(body,/<option value="Kenya">|tel:\+254|wa\.me\/254|KES 150/);
+ assert.match(body,/tel:\+61421532027/);
+ assert.doesNotMatch(read('components/site-footer.js'),/tel:\+254|Kenya/);
+ const estimate=read('estimate.html');
+ assert.match(estimate,/<option value="Other">International — personalised quote<\/option>/);
+ assert.match(read('sitemap.xml'),/locations\/software-development-nairobi/);
+ assert.match(read('locations/software-development-nairobi.html'),/tel:\+61421532027/);
+});

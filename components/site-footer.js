@@ -46,7 +46,7 @@ class SiteFooter extends HTMLElement {
                                 <img src="${prefix}assets/brand/spider-192.png" alt="" width="40" height="40" class="h-10 w-10 rounded-xl object-cover border border-amber-200/25">
                                 <span class="text-white font-semibold text-lg tracking-tight">DTB Technologies</span>
                             </a>
-                            <p class="text-slate-400 text-sm leading-relaxed">Software studio building websites, apps and business systems for teams in Australia and Kenya.</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">Software studio building websites, apps and business systems for Australian businesses and clients worldwide.</p>
                             <div class="flex items-center space-x-3 pt-1">
                                 <a href="https://facebook.com/dtbtechnologies" aria-label="DTB Technologies on Facebook" target="_blank" rel="noopener noreferrer" class="${social}">
                                     <i class="fab fa-facebook-f text-gray-400 group-hover:text-blue-400 transition-colors"></i>
@@ -107,20 +107,12 @@ class SiteFooter extends HTMLElement {
                                     <a href="tel:+61421532027" class="group flex items-center gap-3 ${contactLink}" aria-label="Call DTB Technologies in Australia">
                                         <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-phone text-xs"></i></span>
                                         <span class="min-w-0">
-                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Australia</span>
+                                            <span class="block text-xs font-medium text-slate-400 mb-0.5" >Call us</span>
                                             <span class="block font-semibold">+61 421 532 027</span>
                                         </span>
                                     </a>
                                 </li>
-                                <li>
-                                    <a href="tel:+254727068107" class="group flex items-center gap-3 ${contactLink}" aria-label="Call DTB Technologies in Kenya">
-                                        <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-phone text-xs"></i></span>
-                                        <span class="min-w-0">
-                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Kenya</span>
-                                            <span class="block font-medium">+254 727 068 107</span>
-                                        </span>
-                                    </a>
-                                </li>
+                                
                                 <li>
                                     <a href="mailto:dtbbuildsoffice@gmail.com" class="group flex items-center gap-3 ${contactLink}">
                                         <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-envelope text-xs"></i></span>
