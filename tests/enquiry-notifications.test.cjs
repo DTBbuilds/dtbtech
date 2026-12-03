@@ -59,3 +59,13 @@ test('public worker refuses unauthorized calls without network',async()=>{
   let status,body;const res={setHeader(){},status(s){status=s;return this;},json(b){body=b;return this;}};
   await handler({method:'GET',headers:{}},res);assert.equal(status,401);assert.deepEqual(body,{ok:false});
 });
+
+test('native scheduler secret takes precedence; weak tokens rejected',()=>{
+  const native='n'.repeat(40),legacy='l'.repeat(40);
+  const c=settings({CRON_SECRET:native,DTB_NOTIFY_WORKER_SECRET:legacy});
+  assert.equal(c.token,native);assert.equal(authorised('Bearer '+native,c.token),true);
+  assert.equal(authorised('Bearer '+legacy,c.token),false);
+  assert.equal(settings({DTB_NOTIFY_WORKER_SECRET:legacy}).token,legacy);
+  assert.equal(authorised('Bearer weak','weak'),false);
+  assert.equal(settings({CRON_SECRET:'weak',DTB_NOTIFY_WORKER_SECRET:legacy}).enabled,false);
+});
