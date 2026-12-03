@@ -76,7 +76,7 @@ function applyQuote(result){
   label('estimate-price',result.quote.priced?fmt(result.quote.low)+' – '+fmt(result.quote.high):'Needs tailored quote');
   label('estimate-price-note',result.quote.priced?
     'Indicative AU project fee; scope, tax treatment and third-party costs require confirmation.' :
-    'Projects outside Australia require a tailored regional quote. No automatic currency conversion is assumed.');
+    'DTB currently serves Australian projects only. No estimate is available outside Australia.');
   label('estimate-analysis-mode',state.mode==='ai'?'AI-assisted requirements • fixed pricing rules':'Guided scope • fixed pricing rules (not AI)');
   renderList('estimate-scope',result.quote.scope);
   renderList('estimate-questions',result.suggestedQuestions?.length?result.suggestedQuestions:result.quote.questions);
