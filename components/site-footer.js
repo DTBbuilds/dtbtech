@@ -91,33 +91,47 @@ class SiteFooter extends HTMLElement {
                         </nav>
 
                         <!-- Contact -->
-                        <div>
-                            <h3 class="${heading}">Contact</h3>
-                            <ul class="space-y-4 text-sm">
-                                <li class="flex items-start">
-                                    <i class="fas fa-map-marker-alt text-blue-400 mr-3 w-4 mt-0.5"></i>
-                                    <a href="${prefix}locations/software-development-sydney" class="${contactLink}">Sydney, NSW, Australia</a>
+                        <section aria-labelledby="footer-contact-heading" class="min-w-0">
+                            <h3 id="footer-contact-heading" class="${heading}">Get in touch</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li>
+                                    <a href="${prefix}locations/software-development-sydney" class="group flex items-center gap-3 ${contactLink}">
+                                        <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                                        <span class="min-w-0">
+                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Based in</span>
+                                            <span class="block font-medium">Sydney, NSW, Australia</span>
+                                        </span>
+                                    </a>
                                 </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-phone text-blue-400 mr-3 w-4 mt-1 text-xs"></i>
-                                    <div>
-                                        <span class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Australia</span>
-                                        <a href="tel:+61450275013" class="${contactLink}" aria-label="Call DTB Technologies in Australia">+61 450 275 013</a>
-                                    </div>
+                                <li>
+                                    <a href="tel:+61421532027" class="group flex items-center gap-3 ${contactLink}" aria-label="Call DTB Technologies in Australia">
+                                        <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-phone text-xs"></i></span>
+                                        <span class="min-w-0">
+                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Australia</span>
+                                            <span class="block font-semibold">+61 421 532 027</span>
+                                        </span>
+                                    </a>
                                 </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-phone text-blue-400 mr-3 w-4 mt-1 text-xs"></i>
-                                    <div>
-                                        <span class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Kenya</span>
-                                        <a href="tel:+254727068107" class="${contactLink}" aria-label="Call DTB Technologies in Kenya">+254 727 068 107</a>
-                                    </div>
+                                <li>
+                                    <a href="tel:+254727068107" class="group flex items-center gap-3 ${contactLink}" aria-label="Call DTB Technologies in Kenya">
+                                        <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-phone text-xs"></i></span>
+                                        <span class="min-w-0">
+                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Kenya</span>
+                                            <span class="block font-medium">+254 727 068 107</span>
+                                        </span>
+                                    </a>
                                 </li>
-                                <li class="flex items-start">
-                                    <i class="fas fa-envelope text-blue-400 mr-3 w-4 mt-0.5"></i>
-                                    <a href="mailto:dtbbuildsoffice@gmail.com" class="${contactLink}">dtbbuildsoffice@gmail.com</a>
+                                <li>
+                                    <a href="mailto:dtbbuildsoffice@gmail.com" class="group flex items-center gap-3 ${contactLink}">
+                                        <span class="flex w-9 h-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-blue-400" aria-hidden="true"><i class="fas fa-envelope text-xs"></i></span>
+                                        <span class="min-w-0">
+                                            <span class="block text-xs font-medium text-slate-400 mb-0.5">Email enquiries</span>
+                                            <span class="block break-all">dtbbuildsoffice@gmail.com</span>
+                                        </span>
+                                    </a>
                                 </li>
                             </ul>
-                        </div>
+                        </section>
                     </div>
 
                     <!-- Bottom -->
