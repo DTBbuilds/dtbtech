@@ -111,3 +111,17 @@ test('Artemis portfolio is discoverable and explicitly research-only',()=>{
  assert.match(xml,/<loc>https:\/\/www\.dtbtech\.org\/projects\/artemis<\/loc>/);
  assert.doesNotMatch(artemis,/github\.com\/DTBbuilds\/Artemis1/i);
 });
+
+test('project galleries share eight unified media panels and original brand assets',()=>{
+ for(const page of ['projects.html','dashboard/welcome.html']){
+   const html=fs.readFileSync(path.join(site,page),'utf8');
+   assert.equal((html.match(/class="portfolio-media aspect-video/g)||[]).length,8);
+   assert.match(html,/src="\/assets\/projects\/keus-mark-512\.png"/);
+   assert.match(html,/src="\/assets\/projects\/smartduka-mark\.svg"/);
+   assert.match(html,/src="\/assets\/projects\/jat-wordmark\.png"/);
+   assert.doesNotMatch(html,/<img[^>]+(?:keus-logistics-screen\.jpg|smartduka-screen\.png)/);
+ }
+ for(const asset of ['keus-mark-512.png','smartduka-mark.svg','jat-wordmark.png','keus-logistics-screen.jpg','smartduka-screen.png']){
+   assert.ok(fs.existsSync(path.join(site,'assets/projects',asset)),asset+' missing');
+ }
+});
