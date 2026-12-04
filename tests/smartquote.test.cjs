@@ -282,7 +282,7 @@ test('homepage uses real approved portfolio assets and factual project labels',(
   const fs=require('node:fs');
   const path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  for(const file of ['keus-logistics-screen.jpg','jat-wordmark.png']){
+  for(const file of ['keus-mark-512.png','jat-wordmark.png']){
     assert.ok(fs.existsSync(path.join(__dirname,'../assets/projects',file)),'missing approved project asset '+file);
     assert.ok(home.includes('/assets/projects/'+file),'project image not used '+file);
   }

@@ -111,3 +111,23 @@ test('Artemis portfolio is discoverable and explicitly research-only',()=>{
  assert.match(xml,/<loc>https:\/\/www\.dtbtech\.org\/projects\/artemis<\/loc>/);
  assert.doesNotMatch(artemis,/github\.com\/DTBbuilds\/Artemis1/i);
 });
+
+test('project galleries retain Jack of All Trades and seven unified media panels',()=>{
+ for(const page of ['projects.html','dashboard/welcome.html']){
+   const html=fs.readFileSync(path.join(site,page),'utf8');
+   assert.equal((html.match(/class="portfolio-media aspect-video/g)||[]).length,7);
+   assert.match(html,/src="\/assets\/projects\/keus-mark-512\.png"/);
+   assert.match(html,/src="\/assets\/projects\/smartduka-mark\.svg"/);
+   const jat=html.match(/<!-- Jack of All Trades -->\s*<a\b[\s\S]*?<\/a>/)?.[0];
+   assert.ok(jat,"original Jack of All Trades card exists");
+   assert.match(jat,/<source media="\(min-width: 640px\)" srcset="(?:\.\.\/)?assets\/projects\/jat-wordmark\.png">/);
+   assert.match(jat,/<img src="(?:\.\.\/)?assets\/projects\/jat-icon\.png"/);
+   assert.match(jat,/w-\[80%\] h-\[68%\] bg-slate-50/);
+   assert.match(jat,/Private Beta/);
+   assert.doesNotMatch(jat,/portfolio-media/);
+   assert.doesNotMatch(html,/<img[^>]+(?:keus-logistics-screen\.jpg|smartduka-screen\.png)/);
+ }
+ for(const asset of ['keus-mark-512.png','smartduka-mark.svg','jat-wordmark.png','keus-logistics-screen.jpg','smartduka-screen.png']){
+   assert.ok(fs.existsSync(path.join(site,'assets/projects',asset)),asset+' missing');
+ }
+});
