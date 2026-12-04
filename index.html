@@ -129,55 +129,68 @@
     <nav-header></nav-header>
 
     <main id="main-content" tabindex="-1">
-        <!-- Hero Section — one clear offer, one primary action -->
-        <section id="home-hero" class="relative overflow-hidden bg-slate-950 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24" aria-labelledby="homepage-hero-title">
-            <div class="absolute -top-20 -right-28 h-80 w-80 rounded-full bg-blue-600/[0.08] blur-3xl pointer-events-none" aria-hidden="true"></div>
-            <div class="mx-auto max-w-6xl px-5 sm:px-6 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    <div class="max-w-2xl">
-                        <p class="inline-flex items-center rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-blue-200 mb-6">
-                            <i class="fas fa-location-dot mr-2" aria-hidden="true"></i>
-                            Based in Sydney · Serving Australia and clients worldwide
+        <!-- Hero Section — direct enquiry with actual engineering evidence -->
+        <section id="home-hero" class="relative overflow-hidden bg-slate-950 pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-20" aria-labelledby="homepage-hero-title">
+            <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+            <div class="relative mx-auto max-w-6xl px-5 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-14 items-center">
+                    <div class="min-w-0 max-w-2xl">
+                        <p class="flex items-start gap-2 text-xs sm:text-sm font-medium text-blue-200 mb-4">
+                            <i class="fas fa-location-dot mt-0.5" aria-hidden="true"></i>
+                            <span>Sydney, Australia · Available worldwide</span>
                         </p>
-                        <h1 id="homepage-hero-title" class="text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.13] text-white mb-6">
-                            Websites built for enquiries. <span class="text-blue-400">Software built around your business.</span>
+                        <h1 id="homepage-hero-title" class="text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.12] text-white mb-4">
+                            Technology that moves <span class="text-blue-400">your business forward.</span>
                         </h1>
-                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-8">
-                            From your first business website to custom booking, staff and customer systems, DTB Technologies helps turn your ideas into practical digital tools.
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-6">
+                            We design and build websites, applications and custom software that help businesses win customers, simplify operations and grow.
                         </p>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <a href="/estimate" data-cta="hero-smartquote" class="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 transition-colors">
-                                <i class="fas fa-calculator mr-2.5" aria-hidden="true"></i> Estimate Your Project
-                            </a>
-                            <a href="/projects" data-cta="hero-projects" class="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-slate-600/80 bg-slate-800/80 px-6 py-3.5 text-base font-semibold text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 transition-colors">
-                                See Our Work <i class="fas fa-arrow-right ml-2.5 text-sm" aria-hidden="true"></i>
-                            </a>
+                        <a href="/contact#project-brief" data-cta="hero-contact" class="flex w-full sm:w-fit min-h-[52px] items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-3 text-base font-semibold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 transition-colors">Discuss Your Project <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i></a>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1 mt-2">
+                            <a href="/estimate" data-cta="hero-smartquote" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-blue-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"><i class="fas fa-calculator" aria-hidden="true"></i> Get an estimate</a>
+                            <a href="/projects" data-cta="hero-projects" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">Our work <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
                         </div>
-                        <p class="mt-4 text-xs sm:text-sm text-slate-400">Free indicative SmartQuote estimate · Optional AI assistance · No obligation</p>
+                        <p class="mt-1 text-xs text-slate-400">Free indicative SmartQuote estimate · No obligation</p>
                     </div>
-
-                    <aside class="hidden lg:block rounded-3xl border border-blue-500/20 bg-slate-900/85 p-8 shadow-2xl shadow-black/20" aria-label="Example of an integrated business workflow">
-                        <div class="flex items-center justify-between mb-7">
-                            <p class="text-sm font-semibold text-white">From enquiry to getting the job done</p>
-                            <span class="text-[11px] uppercase tracking-wider text-blue-300 border border-blue-500/20 px-2.5 py-1 rounded-full">Example workflow</span>
+                    <aside id="hero-portfolio" class="min-w-0 rounded-2xl border border-blue-500/20 bg-slate-900/90 p-3.5 sm:p-5 lg:p-6" aria-label="Built by DTB">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-blue-300">Built by DTB</p>
+                            <a href="/projects" aria-label="Explore all DTB projects" class="inline-flex h-9 w-9 items-center justify-center text-blue-300 rounded-lg hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"><i class="fas fa-arrow-up-right-from-square text-sm" aria-hidden="true"></i></a>
                         </div>
-                        <ol class="space-y-3">
-                            <li class="flex items-start gap-4 rounded-xl border border-slate-700/60 bg-slate-800/70 p-4">
-                                <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-blue-500/15 rounded-lg text-blue-300"><i class="fas fa-comment-dots" aria-hidden="true"></i></div>
-                                <div><p class="font-semibold text-white text-sm">A customer gets in touch</p><p class="text-slate-400 text-sm mt-1">Clear service pages and an easy quote-request route.</p></div>
-                            </li>
-                            <li class="flex items-start gap-4 rounded-xl border border-slate-700/60 bg-slate-800/70 p-4">
-                                <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-blue-500/15 rounded-lg text-blue-300"><i class="fas fa-list-check" aria-hidden="true"></i></div>
-                                <div><p class="font-semibold text-white text-sm">Your team stays organised</p><p class="text-slate-400 text-sm mt-1">Job requests, assignments and progress in one sensible workflow.</p></div>
-                            </li>
-                            <li class="flex items-start gap-4 rounded-xl border border-slate-700/60 bg-slate-800/70 p-4">
-                                <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-blue-500/15 rounded-lg text-blue-300"><i class="fas fa-circle-check" aria-hidden="true"></i></div>
-                                <div><p class="font-semibold text-white text-sm">You know what happens next</p><p class="text-slate-400 text-sm mt-1">Simple updates and a clearer path to completed work.</p></div>
-                            </li>
-                        </ol>
-                        <p class="text-xs text-slate-500 mt-5">Illustrative capabilities. Features and integrations depend on the agreed project scope.</p>
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                            <a href="/projects/smartduka" class="min-w-0 rounded-xl border border-slate-700/50 bg-slate-950/80 p-3 sm:p-4 transition-colors hover:border-blue-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 mb-3"><img src="/assets/projects/smartduka-mark.svg" alt="" width="36" height="36" class="h-8 w-8 object-contain" decoding="async"></span>
+                                <span class="block text-sm sm:text-base font-semibold leading-snug text-white">SmartDuka</span>
+                                <span class="block mt-1 text-xs sm:text-sm leading-relaxed text-slate-400">Retail software</span>
+                                <span class="block mt-2 text-[11px] leading-snug text-blue-300">Live product</span>
+                            </a>
+                            <a href="/projects/keus-logistics" class="min-w-0 rounded-xl border border-slate-700/50 bg-slate-950/80 p-3 sm:p-4 transition-colors hover:border-blue-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#faedde] mb-3"><img src="/assets/projects/keus-mark-512.png" alt="" width="36" height="36" class="h-8 w-8 object-contain" decoding="async"></span>
+                                <span class="block text-sm sm:text-base font-semibold leading-snug text-white">KEUS Logistics</span>
+                                <span class="block mt-1 text-xs sm:text-sm leading-relaxed text-slate-400">Industrial catalogue</span>
+                                <span class="block mt-2 text-[11px] leading-snug text-blue-300">Client website</span>
+                            </a>
+                            <a href="/projects/jack-of-all-trades" class="min-w-0 rounded-xl border border-slate-700/50 bg-slate-950/80 p-3 sm:p-4 transition-colors hover:border-blue-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-50 mb-3"><img src="/assets/projects/jat-icon.png" alt="" width="36" height="36" class="h-8 w-8 object-contain" decoding="async"></span>
+                                <span class="block text-sm sm:text-base font-semibold leading-snug text-white">Jack of All Trades</span>
+                                <span class="block mt-1 text-xs sm:text-sm leading-relaxed text-slate-400">Marketplace</span>
+                                <span class="block mt-2 text-[11px] leading-snug text-blue-300">Private beta</span>
+                            </a>
+                            <a href="/projects/artemis" class="min-w-0 rounded-xl border border-slate-700/50 bg-slate-950/80 p-3 sm:p-4 transition-colors hover:border-blue-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-300 mb-3"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                                <span class="block text-sm sm:text-base font-semibold leading-snug text-white">Artemis</span>
+                                <span class="block mt-1 text-xs sm:text-sm leading-relaxed text-slate-400">Research &amp; development</span>
+                                <span class="block mt-2 text-[11px] leading-snug text-blue-300">In development</span>
+                            </a>
+                        </div>
+                        <a href="/projects" class="inline-flex items-center gap-2 min-h-[44px] mt-2 text-sm font-semibold text-blue-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400">Explore our engineering portfolio <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
                     </aside>
                 </div>
+                <ul class="mt-7 sm:mt-9 pt-5 border-t border-slate-800 grid grid-cols-3 gap-2 sm:gap-4 text-center text-xs sm:text-sm text-slate-300">
+                    <li class="flex flex-col sm:flex-row justify-center items-center gap-2"><i class="fas fa-check-circle text-blue-400" aria-hidden="true"></i> Custom engineering</li>
+                    <li class="flex flex-col sm:flex-row justify-center items-center gap-2"><i class="fas fa-check-circle text-blue-400" aria-hidden="true"></i> Clear proposals</li>
+                    <li class="flex flex-col sm:flex-row justify-center items-center gap-2"><i class="fas fa-check-circle text-blue-400" aria-hidden="true"></i> Support by agreement</li>
+                </ul>
             </div>
         </section>
 
