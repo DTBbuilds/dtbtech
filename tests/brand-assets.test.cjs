@@ -58,13 +58,16 @@ test('every page declares consistent site favicon, iOS icon and manifest',()=>{
   }
   assert.ok(checked>=40,'unexpected public HTML count '+checked);
 });
-test('navigation, footer and structured company identity reference new spider assets',()=>{
+test('preview navigation and footer share geometric mark; existing search identity is preserved',()=>{
   const nav=fs.readFileSync(path.join(site,'components/nav-header.js'),'utf8');
   const footer=fs.readFileSync(path.join(site,'components/site-footer.js'),'utf8');
   const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
   const about=fs.readFileSync(path.join(site,'about.html'),'utf8');
-  assert.match(nav,/assets\/brand\/spider-192\.png/);
-  assert.match(footer,/assets\/brand\/spider-192\.png/);
+  assert.match(nav,/assets\/brand\/dtb-geometric-preview\.svg/);
+  assert.ok(!nav.includes("tracking-tight hidden sm:block"));
+  assert.match(nav,/text-sm sm:text-lg tracking-tight">DTB Technologies/);
+  assert.match(footer,/assets\/brand\/dtb-geometric-preview\.svg/);
+  assert.match(fs.readFileSync(path.join(site,"assets/brand/dtb-geometric-preview.svg"),"utf8"),/DTB Technologies geometric D monogram concept/);
   assert.ok(!nav.includes('assets/dtb-logo.png'));
   assert.ok(!footer.includes('assets/dtb-logo.png'));
   assert.match(home,/https:\/\/www\.dtbtech\.org\/assets\/brand\/spider-512\.png/);
