@@ -232,7 +232,7 @@ test('Vercel function runtime OIDC header enables opt-in model without exposing 
   }
 });
 
-test('homepage primary quote CTA opens public SmartQuote, while the estimator remains wired',()=>{
+test('homepage leads with direct consultation and retains public SmartQuote',()=>{
   const fs=require('node:fs');
   const path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
@@ -240,7 +240,8 @@ test('homepage primary quote CTA opens public SmartQuote, while the estimator re
   const script=fs.readFileSync(path.join(__dirname,'../js/smartquote.js'),'utf8');
   const hero=home.split('<!-- Hero Section')[1]?.split('<!-- Services Section')[0];
   assert.ok(hero,'homepage hero is present');
-  assert.match(hero,/<a href="\/estimate"[^>]*>[\s\S]*?Estimate Your Project[\s\S]*?<\/a>/);
+  assert.match(hero,/<a href="\/contact#project-brief"[^>]*data-cta="hero-contact"[^>]*>Discuss Your Project/);
+  assert.match(hero,/<a href="\/estimate"[^>]*>[\s\S]*?Get an estimate[\s\S]*?<\/a>/);
   assert.doesNotMatch(hero,/Get a Project Quote/);
   assert.match(hero,/Free indicative SmartQuote estimate/);
   assert.match(page,/id="dtb-estimate-form"/);
@@ -305,4 +306,23 @@ test('main navigation prioritises SmartQuote and preserves About and Tech Lab di
   assert.ok(footer.includes('href="\${prefix}about"'),'About remains discoverable');
   assert.ok(footer.includes('href="\${prefix}tech-lab"'),'Tech Lab remains discoverable');
   assert.ok(footer.includes("this.hasAttribute('hide-project-cta')"),'footer CTA opt-out remains supported');
+});
+
+
+test('mobile hero shows actual project evidence and factual status before service content',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  const hero=home.split('<!-- Hero Section')[1].split('<!-- Services Section')[0];
+  assert.match(hero,/id="hero-portfolio"/);
+  assert.doesNotMatch(hero,/hidden lg:block/);
+  assert.match(hero,/grid grid-cols-2/);
+  for(const project of ['smartduka','keus-logistics','jack-of-all-trades','artemis']) assert.ok(hero.includes('/projects/'+project));
+  for(const asset of ['smartduka-mark.svg','keus-mark-512.png','jat-icon.png']){
+    assert.ok(hero.includes('/assets/projects/'+asset));
+    assert.ok(fs.existsSync(path.join(__dirname,'../assets/projects',asset)));
+  }
+  assert.match(hero,/In development/);
+  assert.match(hero,/Private beta/);
+  assert.match(hero,/Sydney, Australia · Available worldwide/);
+  assert.ok(hero.indexOf('data-cta="hero-contact"')<hero.indexOf('data-cta="hero-smartquote"'));
 });
