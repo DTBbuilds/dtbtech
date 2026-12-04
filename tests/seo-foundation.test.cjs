@@ -95,3 +95,19 @@ test('every sitemap URL is reachable from homepage via static HTML links',()=>{
   assert.deepEqual(missing,[],'Sitemap pages lacking a static crawl path');
   for(const route of routes)assert.ok(depth.get(route)<=3,route+' exceeds 3 static clicks');
 });
+
+test('Artemis portfolio is discoverable and explicitly research-only',()=>{
+ const listing=fs.readFileSync(path.join(site,'projects.html'),'utf8');
+ const explorer=fs.readFileSync(path.join(site,'dashboard/welcome.html'),'utf8');
+ const artemis=fs.readFileSync(path.join(site,'projects/artemis.html'),'utf8');
+ const xml=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
+ assert.match(listing,/href="projects\/artemis"/);
+ assert.match(explorer,/href="\.\.\/projects\/artemis"/);
+ assert.match(listing,/In Development/);
+ assert.match(artemis,/Research in Progress/);
+ assert.match(artemis,/Not a live trading service, investment product or public release/);
+ assert.match(artemis,/source code and detailed research records remain private/);
+ assert.match(artemis,/<link rel="canonical" href="https:\/\/www\.dtbtech\.org\/projects\/artemis">/);
+ assert.match(xml,/<loc>https:\/\/www\.dtbtech\.org\/projects\/artemis<\/loc>/);
+ assert.doesNotMatch(artemis,/github\.com\/DTBbuilds\/Artemis1/i);
+});
