@@ -5,6 +5,25 @@ class SiteFooter extends HTMLElement {
         const prefix = depth > 0 ? '../'.repeat(depth) : './';
         const year = new Date().getFullYear();
 
+        // Pages with their own enquiry action should not receive a second
+        // promotional block. Keep the standard footer on every route.
+        const normaliseRoute = (pathname) => pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+        const route = normaliseRoute(window.location.pathname);
+        const hasPageAction = Array.from(document.querySelectorAll('main a[href]')).some((anchor) => {
+            if (!anchor.textContent.trim() && !anchor.getAttribute('aria-label')) return false;
+            try {
+                const url = new URL(anchor.getAttribute('href'), window.location.href);
+                return url.origin === window.location.origin &&
+                    ['/contact', '/estimate'].includes(normaliseRoute(url.pathname));
+            } catch {
+                return false;
+            }
+        });
+        const hideProjectCta = this.hasAttribute('hide-project-cta') ||
+            /^\/projects(?:\/|$)/.test(route) ||
+            ['/contact', '/estimate'].includes(route) ||
+            hasPageAction;
+
         const link = 'text-slate-400 hover:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm';
         const contactLink = 'text-slate-200 hover:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-sm';
         const heading = 'text-xs font-semibold uppercase tracking-wider text-slate-300 mb-4';
@@ -38,7 +57,7 @@ class SiteFooter extends HTMLElement {
                     </section>
 
                     <!-- Middle: Footer Navigation -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 py-12 mt-10 border-t border-slate-800/80">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8 ${hideProjectCta ? 'py-8 sm:py-10' : 'py-10 mt-8 border-t border-slate-800/80'}">
 
                         <!-- Brand -->
                         <div class="space-y-4 lg:pr-6">
@@ -137,9 +156,8 @@ class SiteFooter extends HTMLElement {
                 </div>
             </footer>
         `;
-        // Pages that already present a full project CTA can opt out of the
-        // repeated promotional card while retaining all footer navigation.
-        if (this.hasAttribute('hide-project-cta')) {
+        // Retain all footer navigation, contact and legal content.
+        if (hideProjectCta) {
             this.querySelector('[data-footer-project-cta]')?.remove();
         }
     }

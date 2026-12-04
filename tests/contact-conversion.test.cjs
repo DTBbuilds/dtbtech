@@ -77,3 +77,30 @@ test('public contact UI uses Australian contact and retains international projec
  assert.match(read('sitemap.xml'),/locations\/software-development-nairobi/);
  assert.match(read('locations/software-development-nairobi.html'),/tel:\+61421532027/);
 });
+
+test('shared footer suppresses redundant promotions but retains navigation and contact links',()=>{
+ function render(route,links=[],optOut=false){
+  let Footer,removed=false;
+  const location=new URL('https://www.dtbtech.org'+route);
+  const anchors=links.map(([href,label])=>({textContent:label,getAttribute:name=>name==='href'?href:null}));
+  class Element{
+   hasAttribute(name){return name==='hide-project-cta'&&optOut}
+   querySelector(selector){assert.equal(selector,'[data-footer-project-cta]');return {remove(){removed=true}}}
+  }
+  vm.runInNewContext(read('components/site-footer.js'),{HTMLElement:Element,URL,window:{location},document:{querySelectorAll(selector){assert.equal(selector,'main a[href]');return anchors}},customElements:{define(name,cls){Footer=cls}}});
+  const footer=new Footer();footer.connectedCallback();
+  assert.match(footer.innerHTML,/SmartQuote Estimator/);
+  assert.match(footer.innerHTML,/tel:\+61421532027/);
+  assert.match(footer.innerHTML,/mailto:dtbbuildsoffice@gmail.com/);
+  assert.match(footer.innerHTML,/All rights reserved/);
+  if(removed)assert.match(footer.innerHTML,/gap-7 lg:gap-8 py-8 sm:py-10/);
+  return removed;
+ }
+ for(const route of ['/projects','/projects.html','/projects/keus-logistics','/projects/jack-of-all-trades.html','/projects/artemis/','/contact','/estimate.html'])assert.equal(render(route),true,route);
+ assert.equal(render('/services/websites',[['../contact?service=Business%20website','Start your website']]),true);
+ assert.equal(render('/tradies',[['/estimate','Get an estimate']]),true);
+ assert.equal(render('/',[],true),true);
+ assert.equal(render('/help'),false);
+ assert.equal(render('/help',[['https://example.org/contact','External contact']]),false);
+ assert.equal(render('/help',[['/contact','']]),false);
+});
