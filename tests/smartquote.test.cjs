@@ -252,13 +252,12 @@ test('homepage leads with direct consultation and retains public SmartQuote',()=
   assert.ok(home.includes('href="/projects"'),'secondary portfolio CTA remains intact');
 });
 
-test('homepage presents six sections once, in the intended buying journey',()=>{
+test('homepage presents four compact sections once, in the intended buying journey',()=>{
   const fs=require('node:fs');
   const path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   const expected=[
-    'home-hero','what-we-build','selected-work',
-    'why-dtb','how-it-works','start-project'
+    'home-hero','what-we-build','how-it-works','start-project'
   ];
   const positions=expected.map(id=>{
     const match=new RegExp('<section[^>]*id="'+id+'"').exec(home);
@@ -268,7 +267,7 @@ test('homepage presents six sections once, in the intended buying journey',()=>{
   assert.equal((home.match(/<main\b/g)||[]).length,1);
   assert.equal((home.match(/<h1\b/g)||[]).length,1);
   assert.ok(positions.every((pos,i)=>i===0||pos>positions[i-1]),'homepage section order');
-  assert.equal((home.match(/<section\b/g)||[]).length,6,'only six homepage sections');
+  assert.equal((home.match(/<section\b/g)||[]).length,4,'only four homepage sections');
   assert.ok(home.includes('<site-footer hide-project-cta></site-footer>'),'no repeated footer promotional card');
   assert.equal((home.match(/href="\/estimate"/g)||[]).length,2,'hero and closing SmartQuote CTAs');
   assert.ok(home.includes('href="/contact#project-brief"'),'direct contact alternative remains available');
@@ -276,6 +275,14 @@ test('homepage presents six sections once, in the intended buying journey',()=>{
   assert.ok(home.includes('href="/services"'),'full service catalogue remains discoverable');
   assert.ok(!home.includes('At a Glance Section'),'nonessential stat cards removed');
   assert.ok(!home.includes('Featured Projects Section'),'duplicated portfolio gallery removed');
+  assert.ok(!home.includes('id="selected-work"'),'hero portfolio is the only work showcase');
+  assert.ok(!home.includes('id="why-dtb"'),'approach consolidated into the process');
+  assert.equal((home.match(/id="hero-portfolio"/g)||[]).length,1);
+  assert.equal((home.match(/href="\/projects\/keus-logistics"/g)||[]).length,1);
+  assert.equal((home.match(/href="\/projects\/jack-of-all-trades"/g)||[]).length,1);
+  const final=home.split('<!-- Final CTA Section')[1];
+  assert.ok(final.indexOf('data-cta="final-contact"')<final.indexOf('data-cta="final-smartquote"'),'closing CTA follows hero hierarchy');
+  for(const route of ['/services/websites','/services/web-app-dev','/services/software-development','/locations/software-development-sydney','/about','/help','/tech-lab']) assert.ok(home.includes('href="'+route+'"'),'retains '+route);
   assert.ok(!home.includes('New Build, Fix or Maintain Section'),'duplicated lifecycle section removed');
   assert.ok(!home.includes('Quick Contact Section'),'duplicated contact block removed');
 });
@@ -283,12 +290,14 @@ test('homepage uses real approved portfolio assets and factual project labels',(
   const fs=require('node:fs');
   const path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  for(const file of ['keus-mark-512.png','jat-wordmark.png']){
+  for(const file of ['keus-mark-512.png','jat-icon.png','smartduka-mark.svg']){
     assert.ok(fs.existsSync(path.join(__dirname,'../assets/projects',file)),'missing approved project asset '+file);
     assert.ok(home.includes('/assets/projects/'+file),'project image not used '+file);
   }
   assert.ok(home.includes('Client website'));
-  assert.ok(home.includes('DTB-owned product'));
+  assert.ok(home.includes('Private beta'));
+  assert.ok(home.includes('Live product'));
+  assert.ok(home.includes('In development'));
   assert.ok(home.includes('href="/projects/keus-logistics"'));
   assert.ok(home.includes('href="/projects/jack-of-all-trades"'));
   assert.ok(!home.includes('guaranteed leads'),'no unsubstantiated commercial claim');
