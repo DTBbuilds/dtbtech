@@ -49,6 +49,16 @@ test('sitemap contains canonical www URLs for public, existing, indexable pages'
     const pathname=new URL(url).pathname;
     const file=pathname==='/'?'index.html':pathname.slice(1)+'.html';
     assert.ok(fs.existsSync(path.join(site,file)),'sitemap includes missing page '+pathname);
+    const html=fs.readFileSync(path.join(site,file),'utf8');
+    const canonicalTags=[...html.matchAll(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi)];
+    assert.equal(canonicalTags.length,1,pathname+' must declare exactly one canonical');
+    const canonical=canonicalTags[0][0].match(/\bhref=["']([^"']+)["']/i)?.[1];
+    assert.equal(canonical,url,pathname+' sitemap and canonical differ');
+    const robotsTags=[...html.matchAll(/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*>/gi)];
+    for(const tag of robotsTags){
+      const directives=tag[0].match(/\bcontent=["']([^"']+)["']/i)?.[1]||'';
+      assert.doesNotMatch(directives,/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i,pathname+' is in sitemap but excluded from indexing');
+    }
   }
 });
 test('public pages declare consistent canonical host and do not leak apex SEO metadata',()=>{
