@@ -202,3 +202,23 @@ test('hosting describes independent infrastructure, provider fees, ownership and
  for(const [,id] of hosting.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),id);
  for(const html of [hosting,cloud])for(const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(data));
 });
+
+test('public company identity includes software development, computer repairs and IT services',()=>{
+ const paths=['index.html','about.html','contact.html','services.html','locations/software-development-sydney.html','components/site-footer.js'];
+ for(const rel of paths){
+  const html=fs.readFileSync(path.join(site,rel),'utf8');
+  assert.doesNotMatch(html,/software studio/i,rel);
+  for(const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(data),rel);
+ }
+ const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
+ assert.match(home,/<title>Software Development &amp; IT Services Sydney/);
+ assert.match(home,/computer repairs, IT support and cloud setup/i);
+ const org=[...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Organization');
+ assert.equal(org['@id'],'https://www.dtbtech.org/#organization');
+ assert.ok(org.hasOfferCatalog.itemListElement.some(x=>x.itemOffered.url.endsWith('/hardware-solutions')));
+ assert.ok(org.hasOfferCatalog.itemListElement.some(x=>x.itemOffered.url.endsWith('/it-support')));
+ assert.ok(org.hasOfferCatalog.itemListElement.some(x=>x.itemOffered.url.endsWith('/desktop-apps')));
+ assert.equal(org.contactPoint[0].telephone,'+61-421-532-027');
+ const about=fs.readFileSync(path.join(site,'about.html'),'utf8');
+ assert.doesNotMatch(about,/"streetAddress"/);
+});
