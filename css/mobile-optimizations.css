@@ -120,32 +120,13 @@ button:focus-visible,
     }
 }
 
-/* Mobile navigation improvements */
-@media (max-width: 768px) {
-    /* Ensure mobile menu is accessible */
-    #mobile-menu {
-        max-height: calc(100vh - 80px);
-        overflow-y: auto;
-        position: relative; /* establish stacking context for backdrop */
-    }
-    
-    /* Better mobile menu backdrop */
-    #mobile-menu::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 40;
-    }
-
-    /* Keep menu content above backdrop */
-    #mobile-menu > * {
-        position: relative;
-        z-index: 50;
-    }
+/* Shared mobile navigation panel: respect reduced motion and avoid overlapping pseudo-backdrops. */
+@keyframes dtb-nav-enter {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #mobile-menu > div { animation: none !important; }
 }
 
 /* Mobile form improvements */
