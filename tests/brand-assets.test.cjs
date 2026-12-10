@@ -87,3 +87,57 @@ test('raster artwork has the verified monogram palette and legacy aliases match'
   for(const suffix of ['192','512','maskable-512'])assert.ok(bytes('assets/brand/spider-'+suffix+'.png').equals(bytes('assets/brand/dtb-mark-'+suffix+'.png')));
   const home=bytes('index.html').toString('utf8');assert.match(home,/href="\/favicon-96x96\.png"/);assert.doesNotMatch(home,/assets\/brand\/spider-/);
 });
+
+test('premium shared navigation is accessible and preserves routes at every depth',()=>{
+  const vm=require('node:vm');
+  const code=bytes('components/nav-header.js').toString('utf8');
+  const makeNode=(hidden=false)=>{
+    const classes=new Set(hidden?['hidden']:[]);
+    const attrs=new Map(),listeners=new Map();
+    return {attrs,listeners,focused:0,classList:{contains:k=>classes.has(k),add:k=>classes.add(k),remove:k=>classes.delete(k)},setAttribute(k,v){attrs.set(k,v)},addEventListener(k,v){listeners.set(k,v)},removeEventListener(k,v){if(listeners.get(k)===v)listeners.delete(k)},focus(){this.focused++}};
+  };
+  function mount(pathname){
+    const button=makeNode(),menu=makeNode(true),backdrop=makeNode(true),first=makeNode(),link={};
+    menu.querySelector=()=>first;menu.contains=x=>x===link;
+    const doc=makeNode(),win=makeNode(),media=makeNode();
+    media.matches=false;win.location={pathname};win.matchMedia=()=>media;
+    let Nav;
+    class Element {
+      constructor(){this.events=new Map();}
+      querySelector(s){return s.startsWith('button')?button:s==='#mobile-menu'?menu:backdrop;}
+      contains(x){return [button,menu,backdrop,first,link].includes(x);}
+      addEventListener(k,v){this.events.set(k,v);}
+      removeEventListener(k){this.events.delete(k);}
+    }
+    vm.runInNewContext(code,{HTMLElement:Element,window:win,document:doc,customElements:{define(n,c){Nav=c;}},sessionStorage:{removeItem(){}},localStorage:{removeItem(){}}});
+    const nav=new Nav();nav.connectedCallback();
+    return {nav,button,menu,backdrop,first,doc,win,media,link};
+  }
+  const home=mount('/');
+  assert.match(home.nav.innerHTML,/href="\/"[^>]*aria-current="page"/);
+  assert.match(home.nav.innerHTML,/href="\/services\/hardware-solutions"/);
+  assert.match(home.nav.innerHTML,/href="\/services\/it-support"/);
+  assert.match(home.nav.innerHTML,/Get a project estimate/);
+  assert.match(home.nav.innerHTML,/aria-expanded="false" aria-label="Open navigation menu"/);
+  assert.ok(!home.nav.isMenuOpen());
+  home.button.listeners.get('click')();
+  assert.ok(home.nav.isMenuOpen());assert.equal(home.first.focused,1);assert.equal(home.button.attrs.get('aria-expanded'),'true');
+  assert.ok(!home.backdrop.classList.contains('hidden'));
+  home.doc.listeners.get('keydown')({key:'Escape',preventDefault(){}});
+  assert.ok(!home.nav.isMenuOpen());assert.equal(home.button.focused,1);assert.equal(home.doc.listeners.size,0);
+  home.nav.toggleMobileMenu();home.backdrop.listeners.get('click')();
+  assert.ok(!home.nav.isMenuOpen());assert.equal(home.button.focused,2);
+  home.nav.toggleMobileMenu();home.nav.events.get('focusout')({relatedTarget:{}});
+  assert.ok(!home.nav.isMenuOpen());
+  home.nav.toggleMobileMenu();home.menu.listeners.get('click')({target:{closest:()=>home.link}});
+  assert.ok(!home.nav.isMenuOpen());
+  home.nav.toggleMobileMenu();home.media.matches=true;home.media.listeners.get('change')({matches:true});
+  assert.ok(!home.nav.isMenuOpen());home.nav.toggleMobileMenu();assert.ok(!home.nav.isMenuOpen());
+  home.nav.disconnectedCallback();assert.equal(home.win.listeners.size,0);assert.equal(home.media.listeners.size,0);
+  const nested=mount('/services/it-support.html');
+  assert.match(nested.nav.innerHTML,/href="\/services\/it-support"[^>]*aria-current="page"/);
+  assert.doesNotMatch(nested.nav.innerHTML,/href="\/services"[^>]*aria-current="page"/);
+  assert.doesNotMatch(nested.nav.innerHTML,/href="\.\.\//);
+  const css=bytes('css/mobile-optimizations.css').toString('utf8');
+  assert.doesNotMatch(css,/#mobile-menu::before/);assert.match(css,/prefers-reduced-motion: reduce/);
+});
