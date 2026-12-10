@@ -222,3 +222,18 @@ test('public company identity includes software development, computer repairs an
  const about=fs.readFileSync(path.join(site,'about.html'),'utf8');
  assert.doesNotMatch(about,/"streetAddress"/);
 });
+
+test('brand aliases share one canonical WebSite identity',()=>{
+ const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
+ const nodes=[...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ const websites=nodes.filter(x=>x['@type']==='WebSite');
+ assert.equal(websites.length,1);
+ for(const node of [websites[0],nodes.find(x=>x['@type']==='Organization')]){
+  assert.equal(node.name,'DTB Technologies');
+  assert.equal(node.url,'https://www.dtbtech.org/');
+  assert.deepEqual(node.alternateName,['DTB Tech','DTBTech','dtbtech.org']);
+ }
+ assert.match(home,/property="og:site_name" content="DTB Technologies"/);
+ const sitemap=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
+ assert.match(sitemap,/<loc>https:\/\/www\.dtbtech\.org\/<\/loc><lastmod>2026-12-11<\/lastmod>/);
+});
