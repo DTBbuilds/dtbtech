@@ -307,8 +307,8 @@ test('main navigation prioritises SmartQuote and preserves About and Tech Lab di
   const fs=require('node:fs'),path=require('node:path');
   const nav=fs.readFileSync(path.join(__dirname,'../components/nav-header.js'),'utf8');
   const footer=fs.readFileSync(path.join(__dirname,'../components/site-footer.js'),'utf8');
-  assert.equal((nav.match(/href="\\?\$\{prefix\}estimate"/g)||[]).length,2,'desktop and mobile SmartQuote navigation links');
-  assert.ok(nav.includes('Estimate Your Project'),'mobile CTA should describe the destination');
+  assert.equal((nav.match(/href="(?:\\?\$\{prefix\}|\/)estimate"/g)||[]).length,2,'desktop and mobile SmartQuote navigation links');
+  assert.ok(nav.includes('Get a project estimate'),'mobile CTA should describe the destination');
   assert.ok(nav.includes('>SmartQuote <i'),'desktop CTA should be visible');
   assert.ok(nav.includes('aria-controls="mobile-menu" aria-expanded="false"'),'mobile menu accessibility retained');
   assert.ok(nav.includes('getAriaCurrent('),'accessible current-page navigation retained');
