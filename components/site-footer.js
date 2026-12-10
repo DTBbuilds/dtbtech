@@ -65,7 +65,7 @@ class SiteFooter extends HTMLElement {
                                 <img src="/assets/brand/dtb-geometric-preview.svg" alt="" width="40" height="40" class="h-10 w-10 rounded-xl object-contain border border-blue-400/20">
                                 <span class="text-white font-semibold text-lg tracking-tight">DTB Technologies</span>
                             </a>
-                            <p class="text-slate-400 text-sm leading-relaxed">Software studio building websites, apps and business systems for Australian businesses and clients worldwide.</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">Sydney-based software development and IT services. Websites, apps, business software, computer repairs and IT support.</p>
                             <div class="flex items-center space-x-3 pt-1">
                                 <a href="https://facebook.com/dtbtechnologies" aria-label="DTB Technologies on Facebook" target="_blank" rel="noopener noreferrer" class="${social}">
                                     <i class="fab fa-facebook-f text-gray-400 group-hover:text-blue-400 transition-colors"></i>
