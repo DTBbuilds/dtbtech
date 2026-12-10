@@ -157,3 +157,29 @@ test('customer-first services retain all service routes and distinct repair/supp
  const home=fs.readFileSync(path.join(site,'index.html'),'utf8');assert.match(home,/href="\/services\/hardware-solutions"/);assert.match(home,/href="\/services\/it-support"/);
  assert.ok(service.includes('Hosting%2C%20maintenance%20or%20IT%20support'));
 });
+
+test('IT support experience answers practical problems and preserves canonical enquiry routes',()=>{
+ const support=fs.readFileSync(path.join(site,'services/it-support.html'),'utf8');
+ const overview=fs.readFileSync(path.join(site,'services.html'),'utf8');
+ const contact=fs.readFileSync(path.join(site,'contact.html'),'utf8');
+ assert.equal((support.match(/<h1\b/g)||[]).length,1);
+ assert.match(support,/<link rel="canonical" href="https:\/\/www\.dtbtech\.org\/services\/it-support">/);
+ assert.doesNotMatch(support,/images\.unsplash\.com|cart-sidebar|checkout-btn|user-scalable=no|maximum-scale=1|h-\[60vh\]/);
+ assert.doesNotMatch(support,/Dedicated Support Team|Priority Response|Extended Hours Coverage/);
+ assert.match(support,/href="tel:\+61421532027"/);
+ assert.match(support,/href="\/contact\?service=Hosting%2C%20maintenance%20or%20IT%20support#project-brief"/);
+ assert.match(contact,/<option value="Hosting, maintenance or IT support">/);
+ assert.match(contact,/Tell us what you need help with/);
+ assert.match(support,/On-site IT support/);assert.match(support,/Remote IT support/);
+ assert.match(support,/Sydney region/);assert.match(support,/Australia-wide/);
+ assert.match(support,/<site-footer hide-project-cta>/);
+ const ids=[...support.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const [,id] of support.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),id);
+ for(const [,id] of overview.matchAll(/href="\/services\/it-support#([^"]+)"/g))assert.ok(ids.includes(id),id);
+ for(let i=1;i<=6;i++)assert.ok(ids.includes('issue-'+i));
+ assert.ok(ids.includes('business-it'));assert.ok(ids.includes('pricing-section'));assert.ok(ids.includes('support-services'));
+ for(const [,data] of support.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(data));
+ assert.equal((support.match(/<details\b/g)||[]).length,5);
+ assert.equal((support.match(/<\/details>/g)||[]).length,5);
+});
