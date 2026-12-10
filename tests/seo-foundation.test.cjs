@@ -183,3 +183,22 @@ test('IT support experience answers practical problems and preserves canonical e
  assert.equal((support.match(/<details\b/g)||[]).length,5);
  assert.equal((support.match(/<\/details>/g)||[]).length,5);
 });
+
+test('hosting describes independent infrastructure, provider fees, ownership and scoped support',()=>{
+ const hosting=fs.readFileSync(path.join(site,'services/hosting-domains.html'),'utf8');
+ const cloud=fs.readFileSync(path.join(site,'services/cloud-solutions.html'),'utf8');
+ assert.match(hosting,/<link rel="canonical" href="https:\/\/www\.dtbtech\.org\/services\/hosting-domains">/);
+ assert.equal((hosting.match(/<h1\b/g)||[]).length,1);
+ for(const platform of ['Vercel','Cloudflare','Render','Railway','Amazon Web Services (AWS)','Microsoft Azure','Google Cloud','Supabase','Microsoft 365','Google Workspace'])assert.ok(hosting.includes(platform),platform);
+ assert.match(hosting,/DTB does not own or operate the underlying hosting servers/);
+ assert.match(hosting,/Provider charges/);assert.match(hosting,/DTB service fees/);assert.match(hosting,/customer-owned accounts/i);
+ assert.doesNotMatch(hosting,/our servers|one team, one bill|zero stress|zero downtime|never goes to spam|never lost|restore in minutes|fast SSD hosting|\.co\.ke|Kenya/i);
+ assert.match(cloud,/the provider operates the underlying infrastructure/);
+ assert.doesNotMatch(cloud,/zero downtime|zero or minimal downtime|ISO, SOC2|Full management included/i);
+ assert.match(hosting,/href="\/contact\?service=Hosting%2C%20maintenance%20or%20IT%20support#project-brief"/);
+ assert.match(hosting,/<site-footer hide-project-cta>/);
+ const ids=[...hosting.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const [,id] of hosting.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),id);
+ for(const html of [hosting,cloud])for(const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(data));
+});
