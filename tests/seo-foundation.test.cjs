@@ -141,3 +141,19 @@ test('project galleries retain Jack of All Trades and seven unified media panels
    assert.ok(fs.existsSync(path.join(site,'assets/projects',asset)),asset+' missing');
  }
 });
+
+
+test('customer-first services retain all service routes and distinct repair/support search pages',()=>{
+ const service=fs.readFileSync(path.join(site,'services.html'),'utf8');
+ for(const id of [1,2,3,4,5,6])assert.match(service,new RegExp('id="service-'+id+'"'));
+ for(const heading of ['Websites &amp; Online Stores','Mobile &amp; Desktop Apps','Business Software','Computer &amp; Laptop Repairs','IT Support','Internet, Hosting &amp; Security'])assert.ok(service.includes(heading),heading);
+ const xml=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
+ for(const [url] of xml.matchAll(/https:\/\/www\.dtbtech\.org\/services\/[a-z-]+/g))assert.ok(service.includes('href="'+new URL(url).pathname+'"'),url);
+ const repairs=fs.readFileSync(path.join(site,'services/hardware-solutions.html'),'utf8');
+ const support=fs.readFileSync(path.join(site,'services/it-support.html'),'utf8');
+ assert.match(repairs,/<title>Computer Repairs Sydney/);assert.match(repairs,/>Computer Repairs Sydney<\/h1>/);
+ assert.match(support,/<title>IT Support Sydney/);assert.match(support,/>IT Support Sydney<\/h1>/);assert.match(support,/id="support-services"/);
+ assert.doesNotMatch(repairs.slice(0,repairs.indexOf('</head>')),/Kenya/);
+ const home=fs.readFileSync(path.join(site,'index.html'),'utf8');assert.match(home,/href="\/services\/hardware-solutions"/);assert.match(home,/href="\/services\/it-support"/);
+ assert.ok(service.includes('Hosting%2C%20maintenance%20or%20IT%20support'));
+});
