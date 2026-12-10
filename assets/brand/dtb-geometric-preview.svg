@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
-  <title id="title">DTB Technologies geometric D monogram concept</title>
+  <title id="title">DTB Technologies geometric D monogram</title>
   <rect width="64" height="64" rx="15" fill="#0f172a"/>
-  <path d="M15 13h17l17 12v14L32 51H15V13Zm9 9v20h5l11-8v-4l-11-8h-5Z" fill="#f8fafc" fill-rule="evenodd"/>
-  <path d="M32 13 49 25v8l-9-3-11-8h-5v-9h8Z" fill="#60a5fa"/>
+  <path fill="#f8fafc" fill-rule="evenodd" d="M15,13 32,13 49,25 49,39 32,51 15,51Z M24,22 24,42 29,42 40,34 40,30 29,22Z"/>
+  <path fill="#60a5fa" d="M32,13 49,25 49,33 40,30 29,22 24,22 24,13Z"/>
 </svg>
