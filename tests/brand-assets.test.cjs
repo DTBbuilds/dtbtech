@@ -10,7 +10,7 @@ function pngSize(rel){
   const b=bytes(rel);assert.deepEqual([...b.subarray(0,8)],[137,80,78,71,13,10,26,10],rel+' PNG signature');
   return [b.readUInt32BE(16),b.readUInt32BE(20)];
 }
-test('all production icon formats use generated geometric D artwork',()=>{
+test('all production icon formats use generated Split T artwork',()=>{
   for(const [file,expected] of [['favicon-16x16.png',16],['favicon-32x32.png',32],
     ['favicon-48x48.png',48],['favicon-96x96.png',96],['apple-touch-icon.png',180],
     ['assets/dtb-logo.png',192],['assets/brand/dtb-mark-192.png',192],
@@ -21,7 +21,7 @@ test('all production icon formats use generated geometric D artwork',()=>{
   assert.equal(ico.readUInt16LE(0),0);
   assert.equal(ico.readUInt16LE(2),1);
   assert.equal(ico.readUInt16LE(4),4,'ICO contains 16,32,48,256 sizes');
-  assert.match(fs.readFileSync(path.join(site,'favicon.svg'),'utf8'),/DTB Technologies geometric D monogram/);
+  assert.match(fs.readFileSync(path.join(site,'favicon.svg'),'utf8'),/DTB Technologies Split T monogram/);
   assert.ok(bytes('assets/dtb-logo.png').equals(bytes('assets/brand/dtb-mark-192.png')),'brand icon must match logo asset');
 });
 test('app manifest has square Android icons and a padded maskable icon',()=>{
@@ -58,7 +58,7 @@ test('every page declares consistent site favicon, iOS icon and manifest',()=>{
   }
   assert.ok(checked>=40,'unexpected public HTML count '+checked);
 });
-test('navigation, footer and Google search identity share geometric mark',()=>{
+test('navigation, footer and Google search identity share Split T mark',()=>{
   const nav=fs.readFileSync(path.join(site,'components/nav-header.js'),'utf8');
   const footer=fs.readFileSync(path.join(site,'components/site-footer.js'),'utf8');
   const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
@@ -67,7 +67,7 @@ test('navigation, footer and Google search identity share geometric mark',()=>{
   assert.ok(!nav.includes("tracking-tight hidden sm:block"));
   assert.match(nav,/text-sm sm:text-lg tracking-tight">DTB Technologies/);
   assert.match(footer,/assets\/brand\/dtb-geometric-preview\.svg/);
-  assert.match(fs.readFileSync(path.join(site,"assets/brand/dtb-geometric-preview.svg"),"utf8"),/DTB Technologies geometric D monogram/);
+  assert.match(fs.readFileSync(path.join(site,"assets/brand/dtb-geometric-preview.svg"),"utf8"),/DTB Technologies Split T monogram/);
   assert.ok(!nav.includes('assets/dtb-logo.png'));
   assert.ok(!footer.includes('assets/dtb-logo.png'));
   assert.match(home,/https:\/\/www\.dtbtech\.org\/assets\/brand\/dtb-mark-512\.png/);
@@ -79,11 +79,12 @@ test('raster artwork has the verified monogram palette and legacy aliases match'
   const png=bytes('assets/brand/dtb-mark-512.png');
   const idat=[];for(let off=8;off<png.length;){const len=png.readUInt32BE(off);if(png.toString('ascii',off+4,off+8)==='IDAT')idat.push(png.subarray(off+8,off+8+len));off+=12+len;}
   const data=zlib.inflateSync(Buffer.concat(idat));const rgb=(x,y)=>[...data.subarray(y*(512*3+1)+1+x*3,y*(512*3+1)+1+x*3+3)];
-  assert.deepEqual(rgb(64,256),[15,23,42]);
-  assert.deepEqual(rgb(152,256),[248,250,252]);
-  assert.deepEqual(rgb(240,256),[15,23,42]);
-  assert.deepEqual(rgb(320,192),[96,165,250]);
-  assert.ok(bytes('favicon.svg').equals(bytes('assets/brand/dtb-geometric-preview.svg')));
+  assert.deepEqual(rgb(20,256),[3,30,59]);
+  assert.deepEqual(rgb(60,280),[255,255,255]);
+  assert.deepEqual(rgb(120,280),[3,30,59]);
+  assert.deepEqual(rgb(235,192),[0,194,217]);
+  const paths=file=>bytes(file).toString('utf8').match(/<path [^>]+>/g);
+  assert.deepEqual(paths('favicon.svg'),paths('assets/brand/dtb-geometric-preview.svg'));
   for(const suffix of ['192','512','maskable-512'])assert.ok(bytes('assets/brand/spider-'+suffix+'.png').equals(bytes('assets/brand/dtb-mark-'+suffix+'.png')));
   const home=bytes('index.html').toString('utf8');assert.match(home,/href="\/favicon-96x96\.png"/);assert.doesNotMatch(home,/assets\/brand\/spider-/);
 });

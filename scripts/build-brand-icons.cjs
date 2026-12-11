@@ -11,7 +11,7 @@ if(!vb)throw Error('Brand icon SVG viewBox not found');
 const sw=+vb[1],sh=+vb[2];
 const groups = [...source.matchAll(/<path fill="(#[0-9a-fA-F]{6})"[^>]* d="([^"]+)"\s*\/>/g)]
   .map(([,color,d])=>({color:color.match(/\w\w/g).map(x=>parseInt(x,16)),polygons:[...d.matchAll(/M([^Z]+)Z/g)].map(([,coords])=>[...coords.matchAll(/(\d+),(\d+)/g)].map(m=>[+m[1],+m[2]]))}));
-if(sw!==64||sh!==64||groups.length!==2||groups.some(x=>!x.polygons.length))throw Error('Expected the square geometric D monogram');
+if(sw!==1254||sh!==1254||groups.length!==2||groups.some(x=>!x.polygons.length))throw Error('Expected the square Split T monogram');
 const background=/<rect\b[^>]*\bfill="(#[0-9a-fA-F]{6})"/.exec(source);
 if(!background)throw Error('Brand background not found');
 const bgColor=background[1].slice(1).match(/../g).map(x=>parseInt(x,16));
@@ -20,7 +20,7 @@ function crc32(buf){let c=0xffffffff;for(const b of buf)c=crcTable[(c^b)&255]^(c
 function chunk(name,data){const h=Buffer.alloc(8);h.writeUInt32BE(data.length,0);h.write(name,4,'ascii');const tail=Buffer.alloc(4);tail.writeUInt32BE(crc32(Buffer.concat([Buffer.from(name),data])),0);return Buffer.concat([h,data,tail])}
 function png(size,rgb){const row=1+size*3,bytes=Buffer.alloc(size*row);for(let y=0;y<size;y++){let dst=y*row+1,src=y*size*3;rgb.copy(bytes,dst,src,src+size*3)}const ih=Buffer.alloc(13);ih.writeUInt32BE(size,0);ih.writeUInt32BE(size,4);ih[8]=8;ih[9]=2;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',zlib.deflateSync(bytes,{level:9})),chunk('IEND',Buffer.alloc(0))])}
 function render(size,maskable=false){
- const ss=size<=64?3:(size<=192?2:1),n=size*ss;
+ const ss=size<=64?3:(size<=192?3:2),n=size*ss;
  const bg=bgColor,pixels=Buffer.alloc(n*n*3);
  for(let i=0;i<pixels.length;i+=3){pixels[i]=bg[0];pixels[i+1]=bg[1];pixels[i+2]=bg[2]}
  // Maskable icons inset the monogram within the safe area.
@@ -71,7 +71,7 @@ const maskable=render(512,true);
 save('assets/brand/dtb-mark-192.png',sizes[192]);save('assets/brand/dtb-mark-512.png',sizes[512]);save('assets/brand/dtb-mark-maskable-512.png',maskable);
 // Keep previously indexed asset URLs valid, but never serve the old artwork there.
 save('assets/brand/spider-192.png',sizes[192]);save('assets/brand/spider-512.png',sizes[512]);save('assets/brand/spider-maskable-512.png',maskable);
-const manifest={name:'DTB Technologies',short_name:'DTB',description:'Websites, business software, and project quotes.',start_url:'/',scope:'/',display:'standalone',background_color:'#0f172a',theme_color:'#0f172a',icons:[
+const manifest={name:'DTB Technologies',short_name:'DTB',description:'Websites, business software, and project quotes.',start_url:'/',scope:'/',display:'standalone',background_color:'#031E3B',theme_color:'#031E3B',icons:[
 {src:'/assets/brand/dtb-mark-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
 {src:'/assets/brand/dtb-mark-512.png',sizes:'512x512',type:'image/png',purpose:'any'},
 {src:'/assets/brand/dtb-mark-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};

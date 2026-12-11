@@ -62,7 +62,7 @@ class SiteFooter extends HTMLElement {
                         <!-- Brand -->
                         <div class="space-y-4 lg:pr-6">
                             <a href="${prefix}" class="inline-flex items-center space-x-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 rounded-lg">
-                                <img src="/assets/brand/dtb-geometric-preview.svg" alt="" width="40" height="40" class="h-10 w-10 rounded-xl object-contain border border-blue-400/20">
+                                <img src="/assets/brand/dtb-geometric-preview.svg" alt="" width="60" height="34" class="object-contain">
                                 <span class="text-white font-semibold text-lg tracking-tight">DTB Technologies</span>
                             </a>
                             <p class="text-slate-400 text-sm leading-relaxed">Sydney-based software development and IT services. Websites, apps, business software, computer repairs and IT support.</p>

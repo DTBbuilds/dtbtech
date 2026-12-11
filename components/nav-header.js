@@ -43,7 +43,7 @@ class NavHeader extends HTMLElement {
                         <!-- Logo -->
                         <div class="flex-shrink-0">
                             <a href="${prefix}" class="group inline-flex items-center space-x-2.5" aria-label="DTB Technologies — Home">
-                                <img src="/assets/brand/dtb-geometric-preview.svg" alt="" width="40" height="40" class="h-10 w-10 rounded-xl object-contain border border-blue-400/20">
+                                <img src="/assets/brand/dtb-geometric-preview.svg" alt="" width="60" height="34" class="object-contain">
                                 <span class="text-white font-semibold text-sm sm:text-lg tracking-tight">DTB Technologies</span>
                             </a>
                         </div>
