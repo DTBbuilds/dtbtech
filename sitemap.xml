@@ -23,22 +23,22 @@
 
   <!-- Services -->
   <url><loc>https://www.dtbtech.org/services/software-development</loc></url>
-  <url><loc>https://www.dtbtech.org/services/web-app-dev</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/websites</loc></url>
+  <url><loc>https://www.dtbtech.org/services/web-app-dev</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/websites</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/website-repairs</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/mobile-apps</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/desktop-apps</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/e-commerce</loc><lastmod>2026-09-24</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/mobile-apps</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/desktop-apps</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/e-commerce</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/hosting-domains</loc></url>
-  <url><loc>https://www.dtbtech.org/services/it-support</loc></url>
+  <url><loc>https://www.dtbtech.org/services/it-support</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/cloud-solutions</loc></url>
-  <url><loc>https://www.dtbtech.org/services/cybersecurity</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/data-recovery</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/digital-transformation</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/hardware-solutions</loc></url>
-  <url><loc>https://www.dtbtech.org/services/network-solutions</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/network-infrastructure</loc><lastmod>2026-09-24</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/wifi-starlink</loc><lastmod>2026-09-24</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/cybersecurity</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/data-recovery</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/digital-transformation</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/hardware-solutions</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/network-solutions</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/network-infrastructure</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/wifi-starlink</loc><lastmod>2026-12-12</lastmod></url>
 
   <!-- Tech Lab skill pages -->
   <url><loc>https://www.dtbtech.org/tech-lab/skills/web-development</loc><lastmod>2026-09-24</lastmod></url>

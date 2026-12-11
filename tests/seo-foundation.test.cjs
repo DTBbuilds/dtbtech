@@ -255,3 +255,18 @@ test('contact metadata is quoted and company descriptions are distinct',()=>{
  });
  assert.equal(new Set(descriptions).size,3);
 });
+
+test('Sydney on-site services and worldwide software use consistent targeting',()=>{
+ const read=n=>fs.readFileSync(path.join(site,'services',n+'.html'),'utf8');
+ for(const file of fs.readdirSync(path.join(site,'services')).filter(x=>x.endsWith('.html'))){
+  const head=read(file.slice(0,-5)).split('</head>')[0];
+  assert.doesNotMatch(head,/\b(Kenya|Nairobi)\b/i,file);
+  for(const m of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(m[1]);
+ }
+ for(const name of ['network-solutions','network-infrastructure','wifi-starlink','data-recovery','hardware-solutions','it-support']){
+  assert.match(read(name),/<title>[^<]*Sydney/);
+  assert.match(read(name).split('<main')[1],/Sydney/);
+ }
+ for(const name of ['desktop-apps','e-commerce','websites','mobile-apps','web-app-dev'])assert.match(read(name),/Worldwide/);
+ for(const [from,to] of [['websites','website-repairs'],['data-recovery','hardware-solutions'],['wifi-starlink','it-support'],['network-solutions','network-infrastructure']])assert.ok(read(from).includes('href="/services/'+to+'"'));
+});
