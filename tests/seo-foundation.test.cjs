@@ -240,3 +240,18 @@ test('brand aliases share one canonical WebSite identity',()=>{
  const sitemap=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
  assert.match(sitemap,/<loc>https:\/\/www\.dtbtech\.org\/<\/loc><lastmod>2026-12-11<\/lastmod>/);
 });
+
+test('contact metadata is quoted and company descriptions are distinct',()=>{
+ const descriptions=['index','about','contact'].map(page=>{
+  const html=fs.readFileSync(path.join(site,page+'.html'),'utf8');
+  const description=html.match(/<meta name="description" content="([^"<>]+)">/);
+  assert.ok(description,page);
+  if(page==='contact'){
+   for(const tag of ['title','description','og:title','og:description','twitter:title','twitter:description']){
+    assert.ok(html.split('\n').some(line=>line.includes('"'+tag+'" content="') && /content="[^"<>]+">$/.test(line.trim())),tag);
+   }
+  }
+  return description[1];
+ });
+ assert.equal(new Set(descriptions).size,3);
+});
