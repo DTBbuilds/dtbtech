@@ -270,3 +270,15 @@ test('Sydney on-site services and worldwide software use consistent targeting',(
  for(const name of ['desktop-apps','e-commerce','websites','mobile-apps','web-app-dev'])assert.match(read(name),/Worldwide/);
  for(const [from,to] of [['websites','website-repairs'],['data-recovery','hardware-solutions'],['wifi-starlink','it-support'],['network-solutions','network-infrastructure']])assert.ok(read(from).includes('href="/services/'+to+'"'));
 });
+
+test('public service calls use the office phone and project examples link to real pages',()=>{
+ const read=n=>fs.readFileSync(path.join(site,n+'.html'),'utf8');
+ for(const file of fs.readdirSync(path.join(site,'services')).filter(x=>x.endsWith('.html'))){
+  for(const [,phone] of read('services/'+file.slice(0,-5)).matchAll(/href="tel:([^"]+)"/g))assert.equal(phone,'+61421532027',file);
+ }
+ for(const [service,project] of [['software-development','smartduka'],['websites','keus-logistics']]){
+  assert.ok(read('services/'+service).includes('href="/projects/'+project+'"'));
+  assert.ok(read('projects/'+project).includes('<h1'));
+ }
+ assert.ok(read('services/website-repairs').includes('id="enquiry-check"'));
+});
