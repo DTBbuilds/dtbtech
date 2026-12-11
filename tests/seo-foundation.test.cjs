@@ -226,6 +226,9 @@ test('public company identity includes software development, computer repairs an
 test('brand aliases share one canonical WebSite identity',()=>{
  const home=fs.readFileSync(path.join(site,'index.html'),'utf8');
  const nodes=[...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ const body=home.split(/<body[^>]*>/i)[1].replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,' ');
+ assert.match(body,/\bDTBTech\b/);
+ assert.match(body,/\bDTB Technologies\b/);
  const websites=nodes.filter(x=>x['@type']==='WebSite');
  assert.equal(websites.length,1);
  for(const node of [websites[0],nodes.find(x=>x['@type']==='Organization')]){
