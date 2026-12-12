@@ -134,6 +134,12 @@
             serviceSelect.value = requested;
             if (requested === 'Custom web or mobile application') {
                 const apps = new Map([
+                    ['app-platforms', 'Android and iOS development'],
+                    ['app-branding', 'app branding'],
+                    ['app-publishing', 'app store publishing'],
+                    ['app-notifications', 'push notifications'],
+                    ['app-payments', 'in-app payments'],
+                    ['app-support', 'app updates and support'],
                     ['booking-apps', 'a booking app'],
                     ['delivery-apps', 'a delivery app'],
                     ['loyalty-apps', 'a loyalty app'],

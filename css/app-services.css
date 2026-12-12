@@ -3,7 +3,7 @@
 .dtb-app-link p{color:#becde0;margin-bottom:24px}
 .dtb-app-link span{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:#8cdcff;font-size:14px;font-weight:600}
 .dtb-app-link b{font-size:20px}
-#app-types{scroll-margin-top:90px}
+#app-types,#whats-included{scroll-margin-top:90px}
 .app-detail{background:radial-gradient(ellipse at 78% 18%,#10375d 0,transparent 37%),#050e20;color:#f6faff;line-height:1.65}
 .app-detail>div{width:min(1080px,89%);margin:auto;padding:40px 0 76px}
 .app-detail a{color:#8cdcff;font-weight:600}
