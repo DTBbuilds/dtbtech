@@ -71,297 +71,49 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dtbtech.org/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.dtbtech.org/services"},{"@type":"ListItem","position":3,"name":"Web Application Development","item":"https://www.dtbtech.org/services/web-app-dev"}]}
     </script>
+<link rel="stylesheet" href="/css/web-development.css">
 </head>
 <body class="bg-slate-900">
-    <!-- Navigation -->
-    <nav-header></nav-header>
-
-    <main id="main-content" tabindex="-1" class="pt-20">
-        <nav aria-label="Breadcrumb" class="container mx-auto px-4 sm:px-6 pt-6">
-            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
-                <li><a href="../" class="hover:text-blue-400 transition-colors">Home</a></li>
-                <li aria-hidden="true" class="text-slate-700">/</li>
-                <li><a href="../services" class="hover:text-blue-400 transition-colors">Services</a></li>
-                <li aria-hidden="true" class="text-slate-700">/</li>
-                <li class="text-slate-300" aria-current="page">Web Application Development</li>
-            </ol>
-        </nav>
-
-        <!-- Hero Section -->
-        <section class="relative h-[60vh] min-h-[400px] flex items-center justify-center">
-            <div class="absolute inset-0">
-                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" 
-                     alt="Web application development workspace" 
-                     class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-r from-gray-900 to-gray-900/80"></div>
-            </div>
-            <div class="relative container mx-auto px-4 text-center">
-                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Web Application Development</h1>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Custom portals, dashboards and business tools that run in the browser</p>
-            </div>
-        </section>
-
-        <!-- Features -->
-        <section class="py-16 bg-gray-800">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">What We Build</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Customer Portals</h3>
-                        <p class="text-gray-300">Secure self-service portals where your customers log in, track orders, manage bookings and access their data.</p>
-                    </div>
-
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Dashboards & Reporting</h3>
-                        <p class="text-gray-300">Admin dashboards with real-time data, role-based access and reporting that turns your business data into decisions.</p>
-                    </div>
-
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-toolbox"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Internal Business Tools</h3>
-                        <p class="text-gray-300">Custom tools that replace spreadsheets and manual processes — inventory, job tracking, approvals and workflow automation.</p>
-                    </div>
-
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-calendar-check"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Booking Systems</h3>
-                        <p class="text-gray-300">Scheduling and reservation platforms with availability management, notifications and payment collection.</p>
-                    </div>
-
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-store"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">Marketplace Platforms</h3>
-                        <p class="text-gray-300">Two-sided marketplaces that connect providers and customers — like our own <a href="../projects/jack-of-all-trades" class="text-blue-400 hover:text-blue-300">Jack of All Trades</a> job marketplace.</p>
-                    </div>
-
-                    <div class="bg-gray-900 p-6 rounded-xl">
-                        <div class="text-blue-400 text-3xl mb-4">
-                            <i class="fas fa-plug"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">API & System Integrations</h3>
-                        <p class="text-gray-300">REST APIs and integrations that connect your web app to payments, messaging and the other systems you already use.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pricing -->
-        <section class="py-16">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">Custom Development Pricing</h2>
-                <p class="text-gray-300 text-center max-w-2xl mx-auto mb-12">Every web application is unique. Pricing varies based on features, complexity, integrations and timeline. We provide fixed quotes after understanding your requirements.</p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                    <div class="bg-gray-800 rounded-xl p-8">
-                        <h3 class="text-xl font-semibold text-white mb-4">Internal Tool or Dashboard</h3>
-                        <div class="text-blue-400 text-4xl font-bold mb-4">Custom Quote</div>
-                        <ul class="text-gray-300 space-y-3 mb-8">
-                            <li>Secure Login & Roles</li>
-                            <li>Data Management</li>
-                            <li>Reports & Exports</li>
-                            <li>Works on Any Device</li>
-                        </ul>
-                        <a href="../contact" class="block w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 text-center">
-                            Get Started
-                        </a>
-                    </div>
-
-                    <div class="bg-gray-800 rounded-xl p-8 border-2 border-blue-400">
-                        <h3 class="text-xl font-semibold text-white mb-4">Customer Portal or Booking System</h3>
-                        <div class="text-blue-400 text-4xl font-bold mb-4">Custom Quote</div>
-                        <ul class="text-gray-300 space-y-3 mb-8">
-                            <li>Customer Accounts</li>
-                            <li>Bookings & Scheduling</li>
-                            <li>Payment Integration</li>
-                            <li>Admin Dashboard</li>
-                            <li>Email & SMS Notifications</li>
-                        </ul>
-                        <a href="../contact" class="block w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 text-center">
-                            Get Started
-                        </a>
-                    </div>
-
-                    <div class="bg-gray-800 rounded-xl p-8">
-                        <h3 class="text-xl font-semibold text-white mb-4">Marketplace or SaaS Platform</h3>
-                        <div class="text-blue-400 text-4xl font-bold mb-4">Custom Quote</div>
-                        <ul class="text-gray-300 space-y-3 mb-8">
-                            <li>Two-Sided User Roles</li>
-                            <li>Listings & Search</li>
-                            <li>Payments & Payouts</li>
-                            <li>Admin Moderation Tools</li>
-                            <li>Ongoing Support</li>
-                        </ul>
-                        <a href="../contact" class="block w-full bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 text-center">
-                            Contact Sales
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="py-16 bg-gray-900">
-            <div class="container mx-auto px-4 max-w-6xl">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">Why Businesses Choose Us</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-3xl mb-3"><i class="fas fa-bolt"></i></div>
-                        <h3 class="text-white font-semibold mb-2">Performance First</h3>
-                        <p class="text-gray-300">Performance-first builds tuned for fast loads and strong Core Web Vitals, with SEO-ready markup.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-3xl mb-3"><i class="fas fa-mobile-alt"></i></div>
-                        <h3 class="text-white font-semibold mb-2">Modern Responsive</h3>
-                        <p class="text-gray-300">Fluid layouts, mobile‑first design, and accessibility best practices on every page.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-emerald-400 text-3xl mb-3"><i class="fas fa-shield-check"></i></div>
-                        <h3 class="text-white font-semibold mb-2">Secure By Design</h3>
-                        <p class="text-gray-300">Best practices for auth, input validation, role-based access and secure payment integrations.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-3xl mb-3"><i class="fas fa-rocket"></i></div>
-                        <h3 class="text-white font-semibold mb-2">Rapid Delivery</h3>
-                        <p class="text-gray-300">Iterative sprints, clear milestones, and transparent communication.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-gray-800">
-            <div class="container mx-auto px-4 max-w-6xl">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">Tech Stack & Skills</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-white mb-4">Frontend</h3>
-                        <ul class="text-gray-300 space-y-2 list-disc list-inside">
-                            <li>HTML5, CSS3, JavaScript (ES6+)</li>
-                            <li>Tailwind CSS, responsive UI patterns</li>
-                            <li>Accessibility (WCAG), SEO‑friendly markup</li>
-                        </ul>
-                    </div>
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-white mb-4">Backend</h3>
-                        <ul class="text-gray-300 space-y-2 list-disc list-inside">
-                            <li>Node.js, Express</li>
-                            <li>REST APIs, JWT auth</li>
-                            <li>MongoDB & Mongoose</li>
-                        </ul>
-                    </div>
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-xl font-semibold text-white mb-4">Payments & Integrations</h3>
-                        <ul class="text-gray-300 space-y-2 list-disc list-inside">
-                            <li>M-Pesa STK Push, Stripe, PayPal</li>
-                            <li>REST APIs and third-party services</li>
-                            <li>Order management, receipts, auditing</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-gray-900">
-            <div class="container mx-auto px-4 max-w-6xl">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">Our Development Process</h2>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-2xl font-bold mb-2">01</div>
-                        <h3 class="text-white font-semibold mb-2">Discovery</h3>
-                        <p class="text-gray-300">Requirements, user journeys, and success metrics.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-2xl font-bold mb-2">02</div>
-                        <h3 class="text-white font-semibold mb-2">Design</h3>
-                        <p class="text-gray-300">Wireframes, UI kit, responsive components.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-2xl font-bold mb-2">03</div>
-                        <h3 class="text-white font-semibold mb-2">Build</h3>
-                        <p class="text-gray-300">Agile sprints, code reviews, test automation.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <div class="text-blue-400 text-2xl font-bold mb-2">04</div>
-                        <h3 class="text-white font-semibold mb-2">Launch & Support</h3>
-                        <p class="text-gray-300">Release, monitoring, and ongoing improvements.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-gray-800">
-            <div class="container mx-auto px-4 max-w-6xl">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">Web Applications We've Built</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">Jack of All Trades</h3>
-                        <p class="text-gray-300 mb-4">A mobile-first community job marketplace where members post work, discover opportunities and coordinate jobs. Currently in private beta.</p>
-                        <a href="../projects/jack-of-all-trades" class="text-blue-400 hover:text-blue-300 text-sm font-medium">View case study <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
-                    </div>
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">SmartDuka</h3>
-                        <p class="text-gray-300 mb-4">A point-of-sale and inventory web app for retail businesses — sales, stock tracking and reporting on phones, tablets and counters.</p>
-                        <a href="https://www.smartduka.org" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Visit SmartDuka <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>
-                    </div>
-                    <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">Fix Place</h3>
-                        <p class="text-gray-300 mb-4">A services marketplace platform helping clients schedule electricians, plumbers and other professionals on demand.</p>
-                        <a href="https://fix-place-ke.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 text-sm font-medium">Visit Fix Place <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-gray-900">
-            <div class="container mx-auto px-4 max-w-5xl">
-                <h2 class="text-3xl font-bold text-white text-center mb-12">FAQs</h2>
-                <div class="space-y-6">
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">How long does a web application take to build?</h3>
-                        <p class="text-gray-300">A focused internal tool or dashboard typically takes 4–8 weeks. Larger portals, booking systems and marketplaces take longer depending on scope. We agree milestones up front.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">Do you provide maintenance?</h3>
-                        <p class="text-gray-300">Yes. We offer flexible maintenance plans covering updates, backups, monitoring, and enhancements.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">Can you integrate payments or other systems?</h3>
-                        <p class="text-gray-300">Yes. We integrate payment providers such as M-Pesa, Stripe and PayPal, and connect web apps to your existing tools via APIs.</p>
-                    </div>
-                    <div class="bg-gray-800 rounded-xl p-6">
-                        <h3 class="text-white font-semibold mb-2">Do you also build regular websites?</h3>
-                        <p class="text-gray-300">Yes — if you need a marketing or brochure site rather than an application, see our <a href="websites" class="text-blue-400 hover:text-blue-300">website development</a> service.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-16 bg-slate-950">
-            <div class="container mx-auto px-4 max-w-4xl text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Build a Web Application?</h2>
-                <p class="text-gray-300 mb-8">Tell us about the portal, dashboard, tool or marketplace you have in mind. We’ll propose a clear plan with timelines and deliverables.</p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="../contact" class="inline-flex items-center justify-center px-8 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                        Contact Us
-                    </a>
-                    <a href="../services" class="inline-flex items-center justify-center px-8 py-3 rounded-lg bg-gray-800 text-white hover:bg-gray-700">
-                        Explore All Services
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <site-footer></site-footer>
-
-</body>
-</html>
+<nav-header></nav-header>
+<main id="main-content" class="wa" tabindex="-1">
+<div class="wa-wrap">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Web apps</nav>
+<div class="wa-hero">
+<div><small>Sydney · Australia</small>
+<h1>Web application <em>development</em></h1>
+<p>Give customers a place to book, pay or check progress. Give your team a shared view of every job. It all runs in a browser.</p>
+<div class="wa-actions"><a class="wa-btn" href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-general#project-brief">Request a quote <span aria-hidden="true">→</span></a><a href="#web-services">Explore services ↓</a></div></div>
+<fieldset class="wa-demo">
+<legend class="sr-only">Filter example jobs by status</legend>
+<div><small>Interactive example</small><h2>Today’s jobs</h2></div>
+<input type="radio" id="all" name="jobs" checked><label for="all">All 3</label>
+<input type="radio" id="open" name="jobs"><label for="open">Open 2</label>
+<input type="radio" id="done" name="jobs"><label for="done">Done 1</label>
+<ul><li class="finished"><time>09:00</time><div>Network setup<span>Parramatta</span></div><strong>Done</strong></li><li class="pending"><time>11:30</time><div>Laptop repair<span>Blacktown</span></div><strong>On site</strong></li><li class="pending"><time>14:00</time><div>Wi-Fi check<span>Penrith</span></div><strong>Booked</strong></li></ul>
+</fieldset></div></div>
+<section id="web-services"><div class="wa-wrap"><small>What we build</small><h2>What would you like to do?</h2>
+<div class="wa-grid"><details><summary><small>01</small><b>Customer portals</b><span>Give clients one place to find invoices, files and updates.</span></summary>
+<p>A property manager signs in, picks a site and downloads its latest inspection report. You decide which sites each person can see and who can upload new reports.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-portal#project-brief">Discuss this project →</a></details>
+<details><summary><small>02</small><b>Dashboards &amp; reporting</b><span>See overdue jobs, sales or stock levels at a glance.</span></summary>
+<p>A manager filters outstanding orders by branch, opens the oldest order and exports a weekly report. We agree where the figures come from and how often they refresh.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-dashboard#project-brief">Discuss this project →</a></details>
+<details><summary><small>03</small><b>Internal business tools</b><span>Replace scattered spreadsheets with a shared job list.</span></summary>
+<p>A technician records parts and photos against a job. A supervisor checks the work and sends it to accounts, with a record of who approved it.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-tools#project-brief">Discuss this project →</a></details>
+<details><summary><small>04</small><b>Booking systems</b><span>Let customers choose a time and manage their booking.</span></summary>
+<p>A client reserves a consultation and receives a confirmation. Staff can block time, move bookings and set cancellation rules. We can also scope deposits and calendar syncing.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-bookings#project-brief">Discuss this project →</a></details>
+<details><summary><small>05</small><b>Marketplace platforms</b><span>Connect customers and providers from request to completion.</span></summary>
+<p>A customer posts a job, compares offers and selects a provider. Your team reviews flagged listings. We scope payments and disputes separately based on how you operate.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-market#project-brief">Discuss this project →</a></details>
+<details><summary><small>06</small><b>System integrations</b><span>Move information between the tools you already use.</span></summary>
+<p>An approved order creates an invoice in your accounting system. If a record is missing, staff see which order needs attention. We check what each provider allows before quoting.</p><a href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-connect#project-brief">Discuss this project →</a></details></div></div></section>
+<section class="wa-wrap wa-pair"><div><small>Built by DTB</small><h2>See the work</h2>
+<a class="wa-work" href="/projects/smartduka">SmartDuka ↗<span>Follow a retail sale from checkout to stock reporting.</span></a>
+<a class="wa-work" href="/projects/jack-of-all-trades">Jack of All Trades ↗<span>Explore a job marketplace in private beta.</span></a>
+<a class="wa-work" href="https://fix-place-ke.vercel.app/">Fix Place ↗<span>See how customers schedule tradespeople online.</span></a></div>
+<div><small>Planning your project</small><h2>Cost and delivery</h2>
+<details><summary>How much will it cost?</summary><p>We quote each build after reviewing the screens, user roles, data and integrations. Your written quote separates development from recurring hosting, provider fees and ongoing support.</p></details>
+<details><summary>How long does it take?</summary><p>Allow 4–8 weeks as a guide for a focused dashboard or internal tool. Larger portals and marketplaces can take longer. We agree milestones before work starts.</p></details>
+<details><summary>How do I review the work?</summary><p>We map the task with you, share screen designs and give your team a working version to test before launch. We agree on handover and support before release.</p></details>
+<details><summary>Can you connect payments?</summary><p>We check whether your provider supports the checkout you need. We can scope Stripe or PayPal, receipts, refunds and links to your accounting tools.</p></details>
+<details><summary>Who maintains the app?</summary><p>You can arrange updates, monitoring and backups with DTB. We confirm coverage and fees in writing. <a href="/services/hosting-domains">Explore hosting options →</a></p></details>
+<details><summary>Do I need a web app or a website?</summary><p>For a service list, business profile or enquiry form, start with <a href="/services/websites">website development</a>. A web app makes sense when people need to manage records, bookings or approvals.</p></details></div></section>
+<section class="wa-end"><div class="wa-wrap"><h2>Tell us about one task</h2><p>What takes too long today, and who needs to do it?</p><a class="wa-btn" href="/contact?service=Custom%20web%20or%20mobile%20application&amp;app=web-general#project-brief">Request a quote <span aria-hidden="true">→</span></a></div></section>
+</main><site-footer></site-footer></body></html>
