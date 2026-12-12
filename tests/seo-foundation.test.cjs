@@ -282,3 +282,21 @@ test('public service calls use the office phone and project examples link to rea
  }
  assert.ok(read('services/website-repairs').includes('id="enquiry-check"'));
 });
+
+test('cybersecurity offers scoped reviews with valid enquiry routes and no checkout',()=>{
+ const html=fs.readFileSync(path.join(site,'services/cybersecurity.html'),'utf8');
+ assert.doesNotMatch(html,/cart-sidebar|checkout-btn|pricing-section|user-scalable=no|onclick=/);
+ assert.equal((html.match(/<h1>/g)||[]).length,1);
+ const topics=new Set();
+ for(const [,href] of html.matchAll(/href="(\/contact\?[^"]+)"/g)){
+  const url=new URL(href.replaceAll('&amp;','&'),'https://www.dtbtech.org');
+  assert.equal(url.searchParams.get('service'),'Hosting, maintenance or IT support');
+  assert.equal(url.hash,'#project-brief');
+  topics.add(url.searchParams.get('security'));
+ }
+ assert.deepEqual(topics,new Set(['review','access','devices','backup']));
+ assert.ok(fs.existsSync(path.join(site,'css/security-service.css')));
+ assert.match(html,/href="#review-options"/);
+ assert.match(html,/id="review-options"/);
+ assert.match(html,/href="tel:\+61421532027"/);
+});

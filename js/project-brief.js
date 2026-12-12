@@ -132,6 +132,20 @@
         const serviceSelect = byId('project-service');
         if (requested && Array.from(serviceSelect.options).some((option) => option.value === requested)) {
             serviceSelect.value = requested;
+            if (requested === 'Hosting, maintenance or IT support') {
+                const topics = new Map([
+                    ['review', 'a cybersecurity review'],
+                    ['access', 'account and email security'],
+                    ['devices', 'computer and device security'],
+                    ['backup', 'backups and recovery']
+                ]);
+                const topic = topics.get(new URLSearchParams(window.location.search).get('security'));
+                const goal = byId('project-goal');
+                if (topic && goal && !goal.value) {
+                    goal.value = 'I would like help with ' + topic + '. ';
+                    goal.placeholder = 'Describe your concern without passwords or verification codes.';
+                }
+            }
         }
     }
 
