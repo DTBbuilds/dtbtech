@@ -132,6 +132,19 @@
         const serviceSelect = byId('project-service');
         if (requested && Array.from(serviceSelect.options).some((option) => option.value === requested)) {
             serviceSelect.value = requested;
+            if (requested === 'Custom web or mobile application') {
+                const apps = new Map([
+                    ['booking-apps', 'a booking app'],
+                    ['delivery-apps', 'a delivery app'],
+                    ['loyalty-apps', 'a loyalty app'],
+                    ['shopping-apps', 'a shopping app'],
+                    ['customer-portal-apps', 'a customer portal app'],
+                    ['internal-team-apps', 'an internal team app']
+                ]);
+                const app = apps.get(new URLSearchParams(window.location.search).get('app'));
+                const goal = byId('project-goal');
+                if (app && goal && !goal.value) goal.value = 'I would like to discuss ' + app + '. ';
+            }
             if (requested === 'Hosting, maintenance or IT support') {
                 const topics = new Map([
                     ['review', 'a cybersecurity review'],

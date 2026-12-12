@@ -54,6 +54,7 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dtbtech.org/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.dtbtech.org/services"},{"@type":"ListItem","position":3,"name":"Mobile App Development","item":"https://www.dtbtech.org/services/mobile-apps"}]}
     </script>
+<link rel="stylesheet" href="/css/app-services.css">
 </head>
 <body class="bg-slate-900 text-slate-100">
     <nav-header></nav-header>
@@ -104,48 +105,40 @@
         </section>
 
         <!-- App Types -->
-        <section class="py-14 sm:py-16 bg-slate-900">
+        <section id="app-types" class="py-14 sm:py-16 bg-slate-900">
             <div class="container mx-auto px-5 sm:px-6">
                 <div class="max-w-5xl mx-auto">
                     <div class="text-center mb-10">
                         <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Apps That Earn Their Spot On The Home Screen</h2>
-                        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Whatever your business does, we'll build the app that helps your customers do it faster.</p>
+                        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Choose an app to explore its features, see an example and plan your quote.</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-calendar-check text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Booking &amp; Appointments</h3>
-                            <p class="text-slate-400 text-sm">Salons, clinics, services. Customers book and pay from their phone, you get less no-shows.</p>
-                        </div>
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-motorcycle text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Delivery &amp; Logistics</h3>
-                            <p class="text-slate-400 text-sm">Orders, drivers, live tracking. Run your delivery business from one app instead of WhatsApp chaos.</p>
-                        </div>
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-gift text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Loyalty &amp; Rewards</h3>
-                            <p class="text-slate-400 text-sm">Bring customers back. Points, vouchers, push notifications when there's something new.</p>
-                        </div>
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-bag-shopping text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Shopping &amp; E-Commerce</h3>
-                            <p class="text-slate-400 text-sm">Your own branded store app. Faster checkout than your website, repeat orders in one tap.</p>
-                        </div>
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-users text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Customer Portal Apps</h3>
-                            <p class="text-slate-400 text-sm">Account access, invoices, support tickets, documents. Your customers self-serve on the go.</p>
-                        </div>
-                        <div class="bg-slate-800/40 rounded-xl p-6 border border-slate-700/30">
-                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3"><i class="fas fa-briefcase text-blue-400"></i></div>
-                            <h3 class="text-white font-semibold mb-2">Internal Team Apps</h3>
-                            <p class="text-slate-400 text-sm">Field staff, sales reps, technicians. Tools your team actually uses on the job.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<a class="dtb-app-link" href="/services/booking-apps" aria-labelledby="booking-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-calendar-check"></i></div>
+<h3 id="booking-apps" class="text-white font-semibold mb-2">Booking &amp; Appointments</h3>
+<p class="text-sm">Let customers choose a service, find a time and manage their appointment.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+<a class="dtb-app-link" href="/services/delivery-apps" aria-labelledby="delivery-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-motorcycle"></i></div>
+<h3 id="delivery-apps" class="text-white font-semibold mb-2">Delivery &amp; Logistics</h3>
+<p class="text-sm">Give dispatchers, drivers and customers a shared view of each delivery.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+<a class="dtb-app-link" href="/services/loyalty-apps" aria-labelledby="loyalty-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-gift"></i></div>
+<h3 id="loyalty-apps" class="text-white font-semibold mb-2">Loyalty &amp; Rewards</h3>
+<p class="text-sm">Give members a simple way to earn points, see progress and redeem rewards.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+<a class="dtb-app-link" href="/services/shopping-apps" aria-labelledby="shopping-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-bag-shopping"></i></div>
+<h3 id="shopping-apps" class="text-white font-semibold mb-2">Shopping &amp; E-Commerce</h3>
+<p class="text-sm">Let shoppers check stock, pay on their phone and reorder favourite products.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+<a class="dtb-app-link" href="/services/customer-portal-apps" aria-labelledby="customer-portal-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-users"></i></div>
+<h3 id="customer-portal-apps" class="text-white font-semibold mb-2">Customer Portal Apps</h3>
+<p class="text-sm">Help customers find invoices, access documents and follow support requests.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+<a class="dtb-app-link" href="/services/internal-team-apps" aria-labelledby="internal-team-apps">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3 text-blue-400"><i aria-hidden="true" class="fas fa-briefcase"></i></div>
+<h3 id="internal-team-apps" class="text-white font-semibold mb-2">Internal Team Apps</h3>
+<p class="text-sm">Equip field teams with job sheets, checklists and photo reports on the go.</p><span>Explore service <b aria-hidden="true">→</b></span></a>
+</div></div></div>
+</section>
 
         <!-- What You Get -->
         <section class="py-14 sm:py-16 bg-slate-950">
