@@ -3,7 +3,7 @@
 .dtb-app-link p{color:#becde0;margin-bottom:24px}
 .dtb-app-link span{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:#8cdcff;font-size:14px;font-weight:600}
 .dtb-app-link b{font-size:20px}
-#app-types,#whats-included{scroll-margin-top:90px}
+#app-process,#app-types,#whats-included{scroll-margin-top:90px}
 .app-detail{background:radial-gradient(ellipse at 78% 18%,#10375d 0,transparent 37%),#050e20;color:#f6faff;line-height:1.65}
 .app-detail>div{width:min(1080px,89%);margin:auto;padding:40px 0 76px}
 .app-detail a{color:#8cdcff;font-weight:600}
@@ -26,3 +26,10 @@
 .app-flow article{padding-top:20px;border-top:2px solid #357ea7}
 .app-scope{align-items:start}
 @media(max-width:800px){.app-detail header,.app-flow,.app-scope{grid-template-columns:1fr;gap:32px}.app-detail figure{width:100%;max-width:420px}.app-detail figure i{display:inline-block;margin:0 10px 0 0;font-size:18px}}
+
+.stage-grid{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage-grid .dtb-app-link{padding:22px}
+.stage-nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;border-top:1px solid #30415c;padding-top:24px}
+.stage-nav a{padding:10px 0}
+@media(max-width:960px){.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.stage-grid{grid-template-columns:1fr}}
