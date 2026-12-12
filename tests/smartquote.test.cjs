@@ -275,32 +275,23 @@ test('homepage presents four compact sections once, in the intended buying journ
   assert.ok(home.includes('href="/services"'),'full service catalogue remains discoverable');
   assert.ok(!home.includes('At a Glance Section'),'nonessential stat cards removed');
   assert.ok(!home.includes('Featured Projects Section'),'duplicated portfolio gallery removed');
-  assert.ok(!home.includes('id="selected-work"'),'hero portfolio is the only work showcase');
+  assert.ok(!home.includes('id="selected-work"'),'portfolio stays on the projects page');
   assert.ok(!home.includes('id="why-dtb"'),'approach consolidated into the process');
-  assert.equal((home.match(/id="hero-portfolio"/g)||[]).length,1);
-  assert.equal((home.match(/href="\/projects\/keus-logistics"/g)||[]).length,1);
-  assert.equal((home.match(/href="\/projects\/jack-of-all-trades"/g)||[]).length,1);
+  assert.equal(home.split('href="/projects"').length-1,1);
+  assert.ok(home.indexOf('href="/projects"')>home.indexOf('id="how-it-works"'));
   const final=home.split('<!-- Final CTA Section')[1];
   assert.ok(final.indexOf('data-cta="final-contact"')<final.indexOf('data-cta="final-smartquote"'),'closing CTA follows hero hierarchy');
   for(const route of ['/services/websites','/services/web-app-dev','/services/software-development','/locations/software-development-sydney','/about','/help','/tech-lab']) assert.ok(home.includes('href="'+route+'"'),'retains '+route);
   assert.ok(!home.includes('New Build, Fix or Maintain Section'),'duplicated lifecycle section removed');
   assert.ok(!home.includes('Quick Contact Section'),'duplicated contact block removed');
 });
-test('homepage uses real approved portfolio assets and factual project labels',()=>{
-  const fs=require('node:fs');
-  const path=require('node:path');
+test('homepage links to the dedicated project gallery without duplicating it',()=>{
+  const fs=require('node:fs'),path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  for(const file of ['keus-mark-512.png','jat-icon.png','smartduka-mark.svg']){
-    assert.ok(fs.existsSync(path.join(__dirname,'../assets/projects',file)),'missing approved project asset '+file);
-    assert.ok(home.includes('/assets/projects/'+file),'project image not used '+file);
-  }
-  assert.ok(home.includes('Client website'));
-  assert.ok(home.includes('Private beta'));
-  assert.ok(home.includes('Live product'));
-  assert.ok(home.includes('In development'));
-  assert.ok(home.includes('href="/projects/keus-logistics"'));
-  assert.ok(home.includes('href="/projects/jack-of-all-trades"'));
-  assert.ok(!home.includes('guaranteed leads'),'no unsubstantiated commercial claim');
+  const gallery=fs.readFileSync(path.join(__dirname,'../projects.html'),'utf8');
+  assert.doesNotMatch(home,/hero-portfolio|Built by DTB|\/assets\/projects\//);
+  for(const project of ['smartduka','keus-logistics','jack-of-all-trades','artemis']) assert.ok(gallery.includes('projects/'+project));
+  assert.ok(!home.includes('guaranteed leads'));
 });
 
 test('main navigation prioritises SmartQuote and preserves About and Tech Lab discovery',()=>{
@@ -318,20 +309,15 @@ test('main navigation prioritises SmartQuote and preserves About and Tech Lab di
 });
 
 
-test('mobile hero shows actual project evidence and factual status before service content',()=>{
+test('mobile hero prioritises enquiries without a project grid',()=>{
   const fs=require('node:fs'),path=require('node:path');
   const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   const hero=home.split('<!-- Hero Section')[1].split('<!-- Services Section')[0];
-  assert.match(hero,/id="hero-portfolio"/);
-  assert.doesNotMatch(hero,/hidden lg:block/);
-  assert.match(hero,/grid grid-cols-2/);
-  for(const project of ['smartduka','keus-logistics','jack-of-all-trades','artemis']) assert.ok(hero.includes('/projects/'+project));
-  for(const asset of ['smartduka-mark.svg','keus-mark-512.png','jat-icon.png']){
-    assert.ok(hero.includes('/assets/projects/'+asset));
-    assert.ok(fs.existsSync(path.join(__dirname,'../assets/projects',asset)));
-  }
-  assert.match(hero,/In development/);
-  assert.match(hero,/Private beta/);
+  assert.doesNotMatch(hero,/hero-portfolio|href="\/projects|grid-cols-2/);
+  assert.equal((hero.match(/<a /g)||[]).length,2);
+  assert.match(hero,/aria-labelledby="homepage-hero-title"/);
+  assert.match(hero,/data-cta="hero-contact"/);
+  assert.match(hero,/data-cta="hero-smartquote"/);
   assert.match(hero,/Sydney, Australia · Available worldwide/);
   assert.ok(hero.indexOf('data-cta="hero-contact"')<hero.indexOf('data-cta="hero-smartquote"'));
 });

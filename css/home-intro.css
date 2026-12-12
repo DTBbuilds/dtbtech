@@ -1,0 +1,30 @@
+#home-hero{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at 87% 46%,#092856 0%,transparent 49%),#030a19;padding:clamp(136px,12vw,188px) 24px clamp(78px,8vw,128px)}
+#home-hero .intro{max-width:1104px;margin:auto}
+#home-hero .locale{display:flex;align-items:center;gap:12px;color:#a6dcfa;font-size:14px;font-weight:500}
+#home-hero .locale:before{content:"";height:2px;width:32px;background:#21d3e5}
+#home-hero h1{font-size:clamp(48px,5.1vw,76px);line-height:1.055;letter-spacing:-.052em;font-weight:700;margin:26px 0 22px}
+#home-hero h1 span{display:block;color:#55d8f5}
+#home-hero .summary{max-width:49ch;color:#c1cfe2;font-size:18px;line-height:1.65}
+#home-hero .actions{display:flex;align-items:center;gap:26px;margin:32px 0 14px}
+#home-hero a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:16px;font-size:16px;font-weight:600;color:#fff}
+#home-hero .primary{padding:0 24px;min-height:54px;border-radius:12px;background:#225de1}
+#home-hero .primary:hover{background:#164fcf}
+#home-hero .secondary{ text-decoration:underline;text-underline-offset:6px;text-decoration-color:#7298ca}
+#home-hero .secondary:hover{color:#67e8f9}
+#home-hero a:focus-visible{outline:3px solid #67e8f9;outline-offset:5px}
+#home-hero small{color:#a5b6ce;font-size:13px}
+#home-hero .wave{position:absolute;z-index:-1;right:0;top:0;width:53%;height:100%;pointer-events:none}
+@media(max-width:960px){
+ #home-hero .wave{width:60%;right:-18%;opacity:.55}
+}
+@media(max-width:720px){
+ #home-hero{padding:113px 20px 72px;background:radial-gradient(ellipse at top right,#0b2752,transparent 65%),#030a19}
+ #home-hero .wave{top:auto;bottom:-47px;right:-10%;width:98%;height:142px;opacity:.55}
+ #home-hero h1{font-size:clamp(30px,8.65vw,52px);line-height:1.1;margin:20px 0 17px}
+ #home-hero .locale{font-size:13px;gap:8px}
+ #home-hero .locale:before{width:20px}
+ #home-hero .summary{font-size:16px;line-height:1.55}
+ #home-hero .actions{margin:24px 0 6px;flex-direction:column;gap:4px}
+ #home-hero .primary{width:100%}
+ #home-hero small{display:block;text-align:center;font-size:12px}
+}
