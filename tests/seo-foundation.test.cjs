@@ -122,12 +122,13 @@ test('Artemis portfolio is discoverable and explicitly research-only',()=>{
  assert.doesNotMatch(artemis,/github\.com\/DTBbuilds\/Artemis1/i);
 });
 
-test('project galleries retain Jack of All Trades and seven unified media panels',()=>{
+test('project galleries retain Jack of All Trades and eight unified media panels',()=>{
  for(const page of ['projects.html','dashboard/welcome.html']){
    const html=fs.readFileSync(path.join(site,page),'utf8');
-   assert.equal((html.match(/class="portfolio-media aspect-video/g)||[]).length,7);
+   assert.equal((html.match(/class="portfolio-media aspect-video/g)||[]).length,8);
    assert.match(html,/src="\/assets\/projects\/keus-mark-512\.png"/);
    assert.match(html,/src="\/assets\/projects\/smartduka-mark\.svg"/);
+   assert.ok(html.includes('projects/geofix"') && html.includes('/assets/projects/geofix-mark.png'));
    const jat=html.match(/<!-- Jack of All Trades -->\s*<a\b[\s\S]*?<\/a>/)?.[0];
    assert.ok(jat,"original Jack of All Trades card exists");
    assert.match(jat,/<source media="\(min-width: 640px\)" srcset="(?:\.\.\/)?assets\/projects\/jat-wordmark\.png">/);
@@ -299,4 +300,10 @@ test('cybersecurity offers scoped reviews with valid enquiry routes and no check
  assert.match(html,/href="#review-options"/);
  assert.match(html,/id="review-options"/);
  assert.match(html,/href="tel:\+61421532027"/);
+});
+
+test('Geofix case study offers the live website and both enquiry routes',()=>{
+ const page=fs.readFileSync(path.join(site,'projects/geofix.html'),'utf8');
+ for(const end of ['', '#enquire', 'materials-supply.html#request'])assert.ok(page.includes('href="https://www.geofixltd.com/'+end+'"'));
+ assert.ok(fs.existsSync(path.join(site,'assets/projects/geofix-mark.png')));
 });
