@@ -6,7 +6,7 @@ const MAX_BYTES = 16 * 1024;
 const SERVICES = new Set([
   'Business website','Website redesign or repair','Online store or booking website',
   'Custom web or mobile application','POS or business software',
-  'Hosting, maintenance or IT support','Tradie website and quote flow',
+  'Computer repair','Hosting, maintenance or IT support','Tradie website and quote flow',
   'Other / not sure'
 ]);
 const REGIONS = new Set(['Australia','Kenya','Other / remote']);
