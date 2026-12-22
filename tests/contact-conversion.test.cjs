@@ -104,3 +104,22 @@ test('shared footer suppresses redundant promotions but retains navigation and c
  assert.equal(render('/help',[['https://example.org/contact','External contact']]),false);
  assert.equal(render('/help',[['/contact','']]),false);
 });
+
+test('repair links preselect the option and the server stores the same category',async()=>{
+ const repairLink='/contact?service=Computer%20repair#project-brief';
+ const repairPage=read('services/hardware-solutions.html');
+ assert.ok(repairPage.includes(repairLink));
+ assert.doesNotMatch(repairPage,/contact\?service=Hosting/);
+ assert.ok(read('services.html').includes(repairLink));
+ assert.match(html,/<option value="Computer repair">Computer repair<\/option>/);
+ const h=harness();
+ h.get('project-service').value='Computer repair';
+ h.get('project-goal').value='Greystanes; Dell Latitude 5420; no power.';
+ await h.submit();
+ assert.equal(h.requests.length,1);
+ const {_test:{validate}}=require('../api/enquiry');
+ const {fields,data}=validate({...h.requests[0],turnstileToken:'test',elapsedMs:2000,idempotencyKey:'00000000-0000-4000-8000-000000000001'});
+ assert.deepEqual(fields,{});
+ assert.equal(data.service_required,'Computer repair');
+ assert.equal(data.project_description,'Greystanes; Dell Latitude 5420; no power.');
+});

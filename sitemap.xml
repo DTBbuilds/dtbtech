@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core pages -->
   <url><loc>https://www.dtbtech.org/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.dtbtech.org/about</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://www.dtbtech.org/projects</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://www.dtbtech.org/contact</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.dtbtech.org/contact</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.dtbtech.org/tradies</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://www.dtbtech.org/tech-lab</loc><lastmod>2026-09-24</lastmod></url>
   <url><loc>https://www.dtbtech.org/help</loc><lastmod>2026-09-24</lastmod></url>
@@ -41,7 +41,7 @@
   <url><loc>https://www.dtbtech.org/services/cybersecurity</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/data-recovery</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/digital-transformation</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://www.dtbtech.org/services/hardware-solutions</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.dtbtech.org/services/hardware-solutions</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/network-solutions</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/network-infrastructure</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.dtbtech.org/services/wifi-starlink</loc><lastmod>2026-12-12</lastmod></url>

@@ -130,6 +130,16 @@
         // arbitrary URL values or placing them into the page as HTML.
         const requested = new URLSearchParams(window.location.search).get('service');
         const serviceSelect = byId('project-service');
+        const repairHelp = byId('project-repair-guidance');
+        const details = byId('project-goal');
+        const defaultPrompt = details.placeholder;
+        function syncRepairGuidance() {
+            const repair = serviceSelect.value === 'Computer repair';
+            repairHelp.hidden = !repair;
+            details.placeholder = repair ? 'Suburb, device make and model, and symptoms' : defaultPrompt;
+            if (repair) details.setAttribute('aria-describedby', repairHelp.id);
+            else details.removeAttribute('aria-describedby');
+        }
         if (requested && Array.from(serviceSelect.options).some((option) => option.value === requested)) {
             serviceSelect.value = requested;
             if (requested === 'Custom web or mobile application') {
@@ -177,6 +187,8 @@
                 }
             }
         }
+        serviceSelect.addEventListener('change', syncRepairGuidance);
+        syncRepairGuidance();
     }
 
     if (document.readyState === 'loading') {
