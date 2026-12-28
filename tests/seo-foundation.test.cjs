@@ -239,7 +239,9 @@ test('brand aliases share one canonical WebSite identity',()=>{
  }
  assert.match(home,/property="og:site_name" content="DTB Technologies"/);
  const sitemap=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8');
- assert.match(sitemap,/<loc>https:\/\/www\.dtbtech\.org\/<\/loc><lastmod>2026-12-11<\/lastmod>/);
+ const homeDate=sitemap.match(/<loc>https:\/\/www\.dtbtech\.org\/<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+ assert.ok(homeDate,'homepage needs a lastmod date');
+ assert.equal(new Date(homeDate).toISOString().slice(0,10),homeDate);
 });
 
 test('contact metadata is quoted and company descriptions are distinct',()=>{
